@@ -1,0 +1,2360 @@
+/* ============================================================================
+   GESTIÓN DE PEDIDOS - DISEÑO RESPONSIVE TALABARTERÍA RODRÍGUEZ
+   ============================================================================ */
+
+/* Container principal - FONDO BLANCO FIJO */
+.pedidosContainer {
+  min-height: 100vh;
+  padding: 0;
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1E293B;
+  background: #FFFFFF !important; /* FONDO BLANCO FORZADO */
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   HEADER RESPONSIVE
+   ============================================================================ */
+
+.pedidosHeader {
+  background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+  border-radius: 0;
+  padding: 32px 20px;
+  color: #FFFFFF;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pedidosHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+  gap: 20px;
+}
+
+.headerText .title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(45deg, #FFFFFF, rgba(255,255,255,0.8));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  line-height: 1.2;
+}
+
+.headerText .subtitle {
+  font-size: 16px;
+  opacity: 0.9;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.headerActions {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.categoriasButton,
+.metodosButton,
+.nuevoButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  will-change: transform;
+  white-space: nowrap;
+}
+
+.categoriasButton {
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.categoriasButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  background: linear-gradient(135deg, #B8860B, #D4AF37);
+}
+
+.metodosButton {
+  background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+}
+
+.metodosButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+  background: linear-gradient(135deg, #7C3AED, #6D28D9);
+}
+
+.nuevoButton {
+  background: linear-gradient(135deg, #10B981, #059669);
+  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.nuevoButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+/* ============================================================================
+   ESTADÍSTICAS RESPONSIVE
+   ============================================================================ */
+
+.estadisticasGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 24px 20px;
+  box-sizing: border-box;
+}
+
+.estatCard {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #E2E8F0;
+  transition: all 0.3s ease;
+  animation: slideInUp 0.5s ease;
+  animation-fill-mode: both;
+  box-sizing: border-box;
+}
+
+.estatCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.estatIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.estatIcon ion-icon {
+  font-size: 28px;
+  transition: transform 0.3s ease;
+}
+
+.estatContent h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0 0 4px 0;
+  line-height: 1;
+}
+
+.estatContent p {
+  font-size: 14px;
+  color: #64748B;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ============================================================================
+   FILTROS RESPONSIVE
+   ============================================================================ */
+
+.filtrosSection {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #E2E8F0;
+  margin: 24px 20px;
+  box-sizing: border-box;
+}
+
+.filtrosRow {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.busquedaContainer {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.busquedaInput {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.busquedaInput ion-icon:first-child {
+  position: absolute;
+  left: 16px;
+  color: #64748B;
+  font-size: 18px;
+  z-index: 2;
+}
+
+.busquedaInput input {
+  width: 100%;
+  padding: 12px 16px 12px 48px;
+  border: 2px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background: #FFFFFF;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.busquedaInput input:focus {
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.busquedaSpinner {
+  position: absolute;
+  right: 40px;
+  display: flex;
+  align-items: center;
+}
+
+.limpiarBusqueda {
+  position: absolute;
+  right: 12px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: #94A3B8;
+  border-radius: 50%;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: background 0.3s ease;
+  box-sizing: border-box;
+}
+
+.limpiarBusqueda:hover {
+  background: #64748B;
+}
+
+.filtrosContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.filtroSelect,
+.filtroDate {
+  padding: 12px 14px;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.filtroSelect:focus,
+.filtroDate:focus {
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+}
+
+.limpiarFiltros {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 14px;
+  background: #EF4444;
+  border: none;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.limpiarFiltros:hover {
+  background: #DC2626;
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   CONTENIDO PRINCIPAL RESPONSIVE
+   ============================================================================ */
+
+.pedidosContent {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #E2E8F0;
+  overflow: hidden;
+  margin: 24px 20px;
+  box-sizing: border-box;
+}
+
+.resultadosInfo {
+  padding: 16px 20px;
+  border-bottom: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  font-size: 14px;
+  color: #64748B;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.busquedaInfo {
+  color: #D4AF37;
+  font-weight: 600;
+}
+
+/* ============================================================================
+   TABLA DESKTOP
+   ============================================================================ */
+
+.pedidosTablaDesktop {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+.tablaHeader {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 130px 100px 120px 140px;
+  gap: 16px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 800px;
+  box-sizing: border-box;
+}
+
+.tablaRow {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 130px 100px 120px 140px;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid #E2E8F0;
+  transition: all 0.3s ease;
+  align-items: center;
+  min-width: 800px;
+  animation: fadeInRow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.tablaRow:hover {
+  background: #F8FAFC;
+}
+
+.tablaRow:last-child {
+  border-bottom: none;
+}
+
+.tablaCol {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  word-wrap: break-word;
+  overflow: hidden;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.headerCol {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: #374151;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  box-sizing: border-box;
+}
+
+/* ============================================================================
+   TARJETAS MÓVIL
+   ============================================================================ */
+
+.pedidosTarjetasMobile {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.pedidoTarjeta {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.pedidoTarjeta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.tarjetaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #F1F5F9;
+}
+
+.pedidoIdMobile {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #D4AF37;
+  background: #FFFBEB;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #FEF3C7;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fechaMobile {
+  font-size: 12px;
+  color: #64748B;
+  font-weight: 500;
+}
+
+.tarjetaInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.clienteInfoMobile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.clienteNombreMobile {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.2;
+}
+
+.clienteEmailMobile {
+  font-size: 13px;
+  color: #64748B;
+  line-height: 1.2;
+}
+
+.estadosContainer {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.estadoBadgeMobile {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.estadoBadgeMobile ion-icon {
+  font-size: 10px;
+}
+
+.pagoBadgeMobile {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.montoContainer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.montoMobile {
+  font-size: 18px;
+  font-weight: 700;
+  color: #059669;
+}
+
+.tarjetaAcciones {
+  display: flex;
+  gap: 8px;
+  justify-content: stretch;
+}
+
+.actionBtnMobile {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 8px;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.actionBtnMobile:hover:not(:disabled) {
+  background: #D4AF37;
+  color: #FFFFFF;
+  border-color: #D4AF37;
+}
+
+.actionBtnMobile:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actionBtnMobile ion-icon {
+  font-size: 14px;
+}
+
+/* ============================================================================
+   BADGES Y ELEMENTOS COMUNES
+   ============================================================================ */
+
+.pedidoId {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #D4AF37;
+  background: #FFFBEB;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #FEF3C7;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.badgeInvitado,
+.badgeImagen,
+.badgeInvitadoMobile,
+.badgeImagenMobile {
+  font-size: 8px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgeInvitado,
+.badgeInvitadoMobile {
+  background: #8B5CF6;
+  color: #FFFFFF;
+}
+
+.badgeImagen,
+.badgeImagenMobile {
+  background: #F59E0B;
+  color: #FFFFFF;
+}
+
+.clienteInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.clienteNombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1E293B;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.clienteEmail {
+  font-size: 12px;
+  color: #64748B;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tipoClienteBadge,
+.tipoImagenBadge {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-top: 2px;
+  width: fit-content;
+}
+
+.tipoClienteBadge {
+  background: #E0E7FF;
+  color: #5B21B6;
+}
+
+.tipoImagenBadge {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.fecha {
+  font-size: 13px;
+  color: #374151;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.estadoBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  max-width: 100%;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.estadoBadge ion-icon {
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.pagoBadge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.monto {
+  font-size: 15px;
+  font-weight: 700;
+  color: #059669;
+  white-space: nowrap;
+}
+
+.acciones {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.actionBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #F1F5F9;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  will-change: transform;
+  box-sizing: border-box;
+}
+
+.actionBtn:hover:not(:disabled) {
+  background: #D4AF37;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.actionBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   PAGINACIÓN RESPONSIVE
+   ============================================================================ */
+
+.paginacion {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  border-top: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.paginaBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  will-change: transform;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.paginaBtn:hover:not(:disabled) {
+  border-color: #D4AF37;
+  color: #D4AF37;
+  transform: translateY(-1px);
+}
+
+.paginaBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.paginaBtnText {
+  display: inline;
+}
+
+.paginaNumeros {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.paginaNum {
+  width: 36px;
+  height: 36px;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #64748B;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  box-sizing: border-box;
+}
+
+.paginaNum:hover:not(:disabled) {
+  border-color: #D4AF37;
+  color: #D4AF37;
+}
+
+.paginaNumActiva {
+  background: #D4AF37;
+  border-color: #D4AF37;
+  color: #FFFFFF;
+}
+
+.paginaNum:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================================================
+   ESTADO VACÍO
+   ============================================================================ */
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  text-align: center;
+  color: #64748B;
+  box-sizing: border-box;
+}
+
+.emptyState ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.emptyState h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.emptyState p {
+  margin-bottom: 24px;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.emptyActions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.emptyActionBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: #D4AF37;
+  border: none;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  will-change: transform;
+  box-sizing: border-box;
+}
+
+.emptyActionBtn:hover {
+  background: #B8860B;
+  transform: translateY(-1px);
+}
+
+/* ============================================================================
+   MODALES RESPONSIVE
+   ============================================================================ */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+  will-change: opacity;
+  box-sizing: border-box;
+}
+
+.modal {
+  background: #FFFFFF;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.3s ease;
+  will-change: transform, opacity;
+  box-sizing: border-box;
+}
+
+.modalDetalles {
+  background: #FFFFFF;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.3s ease;
+  will-change: transform, opacity;
+  box-sizing: border-box;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #E2E8F0;
+  background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+  border-radius: 12px 12px 0 0;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.modalHeader h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+  flex: 1;
+  line-height: 1.3;
+}
+
+.modalCloseBtn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: #F1F5F9;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+.modalCloseBtn:hover:not(:disabled) {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+.modalBody {
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.detallesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+  box-sizing: border-box;
+}
+
+.detalleSeccion {
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.detalleSeccion h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 12px;
+  border-bottom: 2px solid #E2E8F0;
+  padding-bottom: 8px;
+}
+
+.detalleSeccion p {
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.imagenPedidoEspecial {
+  width: 100%;
+  max-width: 400px;
+  margin: 16px 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #E2E8F0;
+}
+
+.imagenPedidoEspecial img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: cover;
+  display: block;
+}
+
+.resumenFinanciero {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.resumenFinanciero .total {
+  border-top: 1px solid #E2E8F0;
+  padding-top: 12px;
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+.numeroSeguimiento {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  background: #F1F5F9;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #1E293B;
+}
+
+.estadoSelector {
+  margin: 20px 0;
+  box-sizing: border-box;
+}
+
+.estadoSelector label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #FFFFFF;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.select:focus {
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  border-radius: 0 0 12px 12px;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.modalBtnSecondary,
+.modalBtnPrimary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  justify-content: center;
+  will-change: transform;
+  box-sizing: border-box;
+}
+
+.modalBtnSecondary {
+  background: #F1F5F9;
+  color: #64748B;
+  border: 2px solid #E2E8F0;
+}
+
+.modalBtnSecondary:hover:not(:disabled) {
+  background: #E2E8F0;
+  color: #374151;
+}
+
+.modalBtnPrimary {
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.modalBtnPrimary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.modalBtnSecondary:disabled,
+.modalBtnPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.badgeInvitadoModal,
+.badgeImagenModal {
+  font-size: 10px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-left: 8px;
+}
+
+.badgeInvitadoModal {
+  background: #8B5CF6;
+  color: #FFFFFF;
+}
+
+.badgeImagenModal {
+  background: #F59E0B;
+  color: #FFFFFF;
+}
+
+.tipoInvitado,
+.tipoImagen,
+.tipoRegistrado {
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+.tipoInvitado {
+  background: #E0E7FF;
+  color: #5B21B6;
+}
+
+.tipoImagen {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+.tipoRegistrado {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.tipoClienteInfo,
+.tipoImagenInfo {
+  font-size: 12px;
+  color: #64748B;
+  font-style: italic;
+}
+
+.avisoInvitado,
+.avisoImagen {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.avisoInvitado {
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  color: #4338CA;
+}
+
+.avisoImagen {
+  background: #FFFBEB;
+  border: 1px solid #FEF3C7;
+  color: #92400E;
+}
+
+.avisoInvitado ion-icon,
+.avisoImagen ion-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ============================================================================
+   ESTADOS DE CARGA
+   ============================================================================ */
+
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #64748B;
+  box-sizing: border-box;
+}
+
+.loadingState .spinner {
+  margin-bottom: 16px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #F1F5F9;
+  border-top: 4px solid #D4AF37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  will-change: transform;
+  box-sizing: border-box;
+}
+
+.searchingIndicator {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #1E293B;
+  color: #FFFFFF;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 1001;
+  animation: slideInRight 0.3s ease;
+  box-sizing: border-box;
+}
+
+.searchingContent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 500;
+  box-sizing: border-box;
+}
+
+.searchingContent .spinner {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+/* ============================================================================
+   ANIMACIONES
+   ============================================================================ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN - TABLET Y DESKTOP
+   ============================================================================ */
+
+@media (min-width: 769px) {
+  .filtrosRow {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .busquedaContainer {
+    flex: 1;
+    max-width: 400px;
+  }
+  
+  .filtrosContainer {
+    display: flex;
+    flex-wrap: wrap;
+    grid-template-columns: none;
+  }
+  
+  .filtroSelect,
+  .filtroDate {
+    width: auto;
+    min-width: 140px;
+  }
+  
+  .detallesGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .modalActions {
+    flex-wrap: nowrap;
+  }
+  
+  .modalBtnSecondary,
+  .modalBtnPrimary {
+    min-width: 120px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .headerContent {
+    align-items: center;
+  }
+  
+  .headerActions {
+    flex-wrap: nowrap;
+  }
+  
+  .estadisticasGrid {
+    grid-template-columns: repeat(4, 1fr);
+    margin: 32px;
+  }
+  
+  .pedidosContent,
+  .filtrosSection {
+    margin: 32px;
+  }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN - MÓVIL MEJORADO
+   ============================================================================ */
+
+@media (max-width: 768px) {
+  .pedidosContainer {
+    background: #FFFFFF !important;
+    padding: 0;
+  }
+  
+  .pedidosTablaDesktop {
+    display: none;
+  }
+  
+  .pedidosTarjetasMobile {
+    display: flex;
+  }
+  
+  .headerContent {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  
+  .headerActions {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  
+  .categoriasButton,
+  .metodosButton,
+  .nuevoButton {
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+    padding: 14px 20px;
+  }
+  
+  .estadisticasGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin: 20px 16px;
+  }
+  
+  .estatCard {
+    padding: 16px;
+  }
+  
+  .estatIcon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .estatIcon ion-icon {
+    font-size: 22px;
+  }
+  
+  .estatContent h3 {
+    font-size: 20px;
+  }
+  
+  .filtrosSection {
+    margin: 16px;
+  }
+  
+  .pedidosContent {
+    margin: 16px;
+  }
+  
+  .paginacion {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .paginaBtn {
+    width: 100%;
+    justify-content: center;
+    order: 2;
+  }
+  
+  .paginaNumeros {
+    order: 1;
+  }
+  
+  .modalDetalles,
+  .modal {
+    margin: 10px;
+    max-width: calc(100vw - 20px);
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 20px);
+  }
+  
+  .modalActions {
+    flex-direction: column;
+  }
+  
+  .modalBtnSecondary,
+  .modalBtnPrimary {
+    width: 100%;
+    min-width: auto;
+  }
+  
+  .modalHeader {
+    padding: 16px 20px;
+  }
+  
+  .modalBody {
+    padding: 20px;
+  }
+  
+  .modalActions {
+    padding: 16px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pedidosContainer {
+    background: #FFFFFF !important;
+  }
+  
+  .pedidosHeader {
+    padding: 20px 16px;
+  }
+  
+  .headerText .title {
+    font-size: 24px;
+  }
+  
+  .headerText .subtitle {
+    font-size: 14px;
+  }
+  
+  .estadisticasGrid {
+    grid-template-columns: 1fr;
+    margin: 16px 12px;
+  }
+  
+  .filtrosSection,
+  .pedidosContent {
+    margin: 12px;
+  }
+  
+  .paginaBtnText {
+    display: none;
+  }
+  
+  .emptyState {
+    padding: 40px 20px;
+  }
+  
+  .emptyState ion-icon {
+    font-size: 48px;
+  }
+  
+  .modalHeader h3 {
+    font-size: 16px;
+  }
+  
+  .busquedaInput input {
+    font-size: 16px;
+  }
+  
+  .tarjetaAcciones {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .actionBtnMobile {
+    flex: none;
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 375px) {
+  .pedidosContainer {
+    background: #FFFFFF !important;
+  }
+  
+  .pedidosHeader {
+    padding: 16px 12px;
+  }
+  
+  .headerText .title {
+    font-size: 20px;
+  }
+  
+  .headerText .subtitle {
+    font-size: 13px;
+  }
+  
+  .categoriasButton,
+  .metodosButton,
+  .nuevoButton {
+    font-size: 13px;
+    padding: 12px 16px;
+    min-height: 48px;
+  }
+  
+  .filtrosSection,
+  .pedidosContent {
+    margin: 8px;
+  }
+  
+  .estadisticasGrid {
+    margin: 8px;
+  }
+  
+  .modalHeader {
+    padding: 12px 16px;
+  }
+  
+  .modalBody {
+    padding: 16px;
+  }
+  
+  .modalActions {
+    padding: 12px 16px;
+  }
+  
+  .estatCard {
+    padding: 12px;
+  }
+  
+  .estatIcon {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .estatIcon ion-icon {
+    font-size: 20px;
+  }
+  
+  .estatContent h3 {
+    font-size: 18px;
+  }
+  
+  .estatContent p {
+    font-size: 12px;
+  }
+}
+
+/* ============================================================================
+   DISPOSITIVOS CON HOVER
+   ============================================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  .actionBtn::after {
+    content: attr(title);
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1E293B;
+    color: #FFFFFF;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+  }
+  
+  .actionBtn:hover::after {
+    opacity: 1;
+  }
+}
+
+/* ============================================================================
+   DISPOSITIVOS TÁCTILES
+   ============================================================================ */
+
+@media (hover: none) and (pointer: coarse) {
+  .actionBtn,
+  .paginaBtn,
+  .paginaNum {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .categoriasButton,
+  .metodosButton,
+  .nuevoButton {
+    min-height: 48px;
+    padding: 14px 24px;
+  }
+  
+  .filtroSelect,
+  .filtroDate {
+    min-height: 48px;
+    padding: 14px 16px;
+  }
+  
+  .busquedaInput input {
+    min-height: 48px;
+    font-size: 16px;
+    padding: 14px 16px 14px 48px;
+  }
+  
+  .modalBtnSecondary,
+  .modalBtnPrimary {
+    min-height: 48px;
+    padding: 14px 20px;
+  }
+  
+  .actionBtnMobile {
+    min-height: 48px;
+    padding: 12px 8px;
+  }
+  
+  .limpiarFiltros {
+    min-height: 48px;
+    padding: 14px 16px;
+  }
+}
+
+/* ============================================================================
+   MODO DE ALTO CONTRASTE
+   ============================================================================ */
+
+@media (prefers-contrast: high) {
+  .pedidosContainer {
+    background: #FFFFFF !important;
+  }
+  
+  .pedidosHeader {
+    background: #000000;
+    border: 2px solid #FFFFFF;
+  }
+  
+  .pedidosContent,
+  .filtrosSection,
+  .estatCard,
+  .pedidoTarjeta {
+    border: 2px solid #000000;
+    background: #FFFFFF;
+  }
+  
+  .categoriasButton,
+  .metodosButton,
+  .nuevoButton {
+    background: #000000;
+    border: 2px solid #FFFFFF;
+    color: #FFFFFF;
+  }
+  
+  .estadoBadge,
+  .pagoBadge,
+  .estadoBadgeMobile,
+  .pagoBadgeMobile {
+    border: 2px solid #000000;
+  }
+  
+  .actionBtn,
+  .actionBtnMobile {
+    border: 2px solid #000000;
+  }
+  
+  .modal,
+  .modalDetalles {
+    border: 3px solid #000000;
+  }
+}
+
+/* ============================================================================
+   MODO DE MOVIMIENTO REDUCIDO
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .categoriasButton,
+  .metodosButton,
+  .nuevoButton,
+  .actionBtn,
+  .actionBtnMobile,
+  .paginaBtn,
+  .paginaNum,
+  .emptyActionBtn,
+  .modalBtnSecondary,
+  .modalBtnPrimary,
+  .modalCloseBtn,
+  .limpiarFiltros,
+  .limpiarBusqueda,
+  .estatCard,
+  .tablaRow,
+  .pedidoTarjeta,
+  .spinner {
+    transition: none;
+    animation: none;
+  }
+  
+  .modalOverlay,
+  .modal,
+  .modalDetalles,
+  .searchingIndicator {
+    animation: none;
+  }
+  
+  .estatCard:nth-child(1),
+  .estatCard:nth-child(2),
+  .estatCard:nth-child(3),
+  .estatCard:nth-child(4) {
+    animation-delay: 0s;
+  }
+}
+
+/* ============================================================================
+   ESTILOS PARA IMPRESIÓN
+   ============================================================================ */
+
+@media print {
+  .pedidosContainer {
+    background: #FFFFFF !important;
+    padding: 0;
+    font-size: 12px;
+  }
+  
+  .pedidosHeader {
+    background: #FFFFFF;
+    color: #000000;
+    border: 2px solid #000000;
+    box-shadow: none;
+    padding: 16px;
+    page-break-inside: avoid;
+  }
+  
+  .headerActions,
+  .filtrosSection,
+  .paginacion,
+  .acciones,
+  .tarjetaAcciones,
+  .modalOverlay,
+  .searchingIndicator,
+  .actionBtn,
+  .actionBtnMobile {
+    display: none !important;
+  }
+  
+  .pedidosContent {
+    box-shadow: none;
+    border: 1px solid #000000;
+    width: 100%;
+    margin: 0;
+  }
+  
+  .pedidosTablaDesktop {
+    display: block;
+  }
+  
+  .pedidosTarjetasMobile {
+    display: none;
+  }
+  
+  .tablaHeader,
+  .tablaRow {
+    break-inside: avoid;
+    grid-template-columns: 60px 2fr 80px 90px 70px 80px;
+    gap: 8px;
+    font-size: 11px;
+  }
+  
+  .tablaHeader {
+    background: #F5F5F5 !important;
+  }
+  
+  .tablaRow:hover {
+    background: transparent;
+  }
+  
+  .estadoBadge,
+  .pagoBadge,
+  .estadoBadgeMobile,
+  .pagoBadgeMobile {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+  
+  .estatCard {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000000;
+    page-break-inside: avoid;
+  }
+  
+  .estadisticasGrid {
+    margin: 0;
+    width: 100%;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    page-break-inside: avoid;
+  }
+  
+  .pedidoTarjeta {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 1px solid #000000;
+    margin-bottom: 10px;
+  }
+  
+  .imagenPedidoEspecial {
+    max-width: 200px;
+    page-break-inside: avoid;
+  }
+  
+  .imagenPedidoEspecial img {
+    max-height: 150px;
+    width: auto;
+  }
+  
+  .detalleSeccion {
+    page-break-inside: avoid;
+  }
+  
+  .modal,
+  .modalDetalles {
+    position: static;
+    box-shadow: none;
+    border: 2px solid #000000;
+    border-radius: 0;
+    max-width: none;
+    width: 100%;
+    background: #FFFFFF;
+    color: #000000;
+    page-break-inside: avoid;
+  }
+  
+  .modalHeader {
+    background: #F5F5F5;
+    border-bottom: 1px solid #000000;
+  }
+  
+  .modalBody {
+    padding: 16px;
+  }
+  
+  .detallesGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .clienteNombre,
+  .clienteNombreMobile {
+    color: #000000;
+  }
+  
+  .monto,
+  .montoMobile {
+    color: #000000;
+  }
+  
+  .fecha,
+  .fechaMobile {
+    color: #000000;
+  }
+  
+  .pedidoId,
+  .pedidoIdMobile {
+    background: #F5F5F5;
+    color: #000000;
+    border: 1px solid #000000;
+  }
+  
+  .badgeInvitado,
+  .badgeImagen,
+  .badgeInvitadoMobile,
+  .badgeImagenMobile {
+    background: #E5E5E5;
+    color: #000000;
+    border: 1px solid #000000;
+  }
+  
+  .tipoClienteBadge,
+  .tipoImagenBadge {
+    background: #F0F0F0;
+    color: #000000;
+    border: 1px solid #000000;
+  }
+}
+
+/* ============================================================================
+   UTILIDADES FINALES
+   ============================================================================ */
+
+.textCenter {
+  text-align: center;
+}
+
+.textRight {
+  text-align: right;
+}
+
+.fontBold {
+  font-weight: 700;
+}
+
+.colorSuccess {
+  color: #10B981;
+}
+
+.colorWarning {
+  color: #F59E0B;
+}
+
+.colorDanger {
+  color: #EF4444;
+}
+
+.colorMuted {
+  color: #64748B;
+}
+
+.bgSuccess {
+  background-color: #10B981;
+}
+
+.bgWarning {
+  background-color: #F59E0B;
+}
+
+.bgDanger {
+  background-color: #EF4444;
+}
+
+.bgMuted {
+  background-color: #64748B;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+.flex {
+  display: flex;
+}
+
+.flexColumn {
+  flex-direction: column;
+}
+
+.flexWrap {
+  flex-wrap: wrap;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.justifyBetween {
+  justify-content: space-between;
+}
+
+.alignCenter {
+  align-items: center;
+}
+
+.alignStart {
+  align-items: flex-start;
+}
+
+.alignEnd {
+  align-items: flex-end;
+}
+
+.gap4 {
+  gap: 4px;
+}
+
+.gap8 {
+  gap: 8px;
+}
+
+.gap12 {
+  gap: 12px;
+}
+
+.gap16 {
+  gap: 16px;
+}
+
+.gap20 {
+  gap: 20px;
+}
+
+.margin0 {
+  margin: 0;
+}
+
+.marginAuto {
+  margin: auto;
+}
+
+.padding0 {
+  padding: 0;
+}
+
+.width100 {
+  width: 100%;
+}
+
+.height100 {
+  height: 100%;
+}
+
+.maxWidth100 {
+  max-width: 100%;
+}
+
+.overflowHidden {
+  overflow: hidden;
+}
+
+.overflowAuto {
+  overflow: auto;
+}
+
+.positionRelative {
+  position: relative;
+}
+
+.positionAbsolute {
+  position: absolute;
+}
+
+.positionFixed {
+  position: fixed;
+}
+
+.zIndex10 {
+  z-index: 10;
+}
+
+.zIndex100 {
+  z-index: 100;
+}
+
+.zIndex1000 {
+  z-index: 1000;
+}
+
+.borderRadius4 {
+  border-radius: 4px;
+}
+
+.borderRadius8 {
+  border-radius: 8px;
+}
+
+.borderRadius12 {
+  border-radius: 12px;
+}
+
+.borderRadius50 {
+  border-radius: 50%;
+}
+
+.boxShadowSm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.boxShadowMd {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+.boxShadowLg {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.transitionAll {
+  transition: all 0.3s ease;
+}
+
+.transitionColors {
+  transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.transitionTransform {
+  transition: transform 0.3s ease;
+}
+
+.cursorPointer {
+  cursor: pointer;
+}
+
+.cursorNotAllowed {
+  cursor: not-allowed;
+}
+
+.userSelectNone {
+  user-select: none;
+}
+
+.pointerEventsNone {
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ============================================================================
+   FIXES ESPECÍFICOS PARA MÓVIL
+   ============================================================================ */
+
+/* Asegurar que el fondo sea siempre blanco en móvil */
+@media (max-width: 768px) {
+  body,
+  html,
+  .pedidosContainer {
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+  }
+  
+  /* Mejorar spacing en móvil */
+  .pedidoTarjeta {
+    margin-bottom: 16px;
+    background: #FFFFFF;
+    border: 2px solid #E2E8F0;
+  }
+  
+  /* Mejorar botones en móvil */
+  .tarjetaAcciones {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #F1F5F9;
+  }
+  
+  .actionBtnMobile {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: 2px solid #E2E8F0;
+  }
+  
+  /* Mejorar IDs en móvil */
+  .pedidoIdMobile {
+    font-size: 15px;
+    padding: 6px 10px;
+    font-weight: 800;
+  }
+  
+  /* Mejorar badges en móvil */
+  .badgeInvitadoMobile,
+  .badgeImagenMobile {
+    font-size: 9px;
+    padding: 2px 6px;
+    margin-left: 6px;
+  }
+}
+
+/* Fix para pantallas muy pequeñas */
+@media (max-width: 375px) {
+  .pedidosContainer {
+    background: #FFFFFF !important;
+    min-height: 100vh;
+  }
+  
+  .pedidoTarjeta {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  
+  .tarjetaHeader {
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+  }
+  
+  .tarjetaInfo {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .tarjetaAcciones {
+    gap: 6px;
+  }
+}
+
+/* ============================================================================
+   FIN DEL ARCHIVO CSS
+   ============================================================================ */

@@ -1,0 +1,448 @@
+/* Header Principal - Diseño elegante del primer ejemplo */
+.header {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+    box-shadow: 0 4px 20px rgba(184, 134, 11, 0.3);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    border-bottom: 3px solid #8B7355;
+    padding: 2% 0;
+    height: 90px;
+}
+
+.container {
+    width: 95%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+}
+
+/* Logo elegante */
+.logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logoIcon {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logoImage {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.logoText {
+    font-size: 1.4rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: 700;
+}
+
+/* Navegación Desktop elegante */
+.navDesktop {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.navLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.navLink:hover::before {
+    left: 100%;
+}
+
+.navLink:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.navLink ion-icon {
+    font-size: 1.2rem;
+}
+
+/* Acciones del Usuario */
+.userActions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Loading elegante */
+.loading {
+    color: white;
+    padding: 10px;
+}
+
+.loading ion-icon {
+    font-size: 1.5rem;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* Menú de Usuario elegante */
+.userMenu {
+    position: relative;
+}
+
+.userButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.userButton:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.userName {
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.chevron {
+    transition: transform 0.3s ease;
+}
+
+/* Dropdown Menu elegante */
+.dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    padding: 8px 0;
+    min-width: 200px;
+    z-index: 1001;
+    margin-top: 8px;
+    border: 1px solid #e0e0e0;
+    animation: dropdownFadeIn 0.3s ease;
+}
+
+@keyframes dropdownFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdownItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.2s ease;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+}
+
+.dropdownItem:hover {
+    background: #f5f5f5;
+    color: #B8860B;
+}
+
+.dropdownItem ion-icon {
+    font-size: 1.1rem;
+    color: #666;
+}
+
+.dropdownItem:hover ion-icon {
+    color: #B8860B;
+}
+
+/* Botones de Autenticación elegantes */
+.authButtons {
+    display: flex;
+    gap: 10px;
+}
+
+.loginButton,
+.registerButton {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.loginButton {
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.loginButton:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.registerButton {
+    background: white;
+    color: #B8860B;
+    border: 1px solid white;
+}
+
+.registerButton:hover {
+    background: #f8f8f8;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Menú Móvil elegante - Panel desde la izquierda */
+.menuMovil {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    padding: 5px;
+    transition: transform 0.3s ease;
+}
+
+.menuMovil:hover {
+    transform: scale(1.1);
+}
+
+.navMovil {
+    display: none;
+    position: fixed;
+    top: 90px;
+    left: 0;
+    width: 300px;
+    height: calc(100vh - 90px);
+    background: linear-gradient(135deg, #A0790A 0%, #B8860B 100%);
+    border-right: 3px solid #8B7355;
+    padding: 30px 20px;
+    box-shadow: 5px 0 20px rgba(0, 0, 0, 0.3);
+    animation: slideInLeft 0.3s ease;
+    overflow-y: auto;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.navLinkMovil {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.navLinkMovil:hover {
+    color: #FFE5B4;
+    padding-left: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.navLinkMovil:last-child {
+    border-bottom: none;
+}
+
+.authMovil {
+    margin-top: 30px;
+    padding-top: 30px;
+    border-top: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.authLinkMovil {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: white;
+    padding: 20px 0;
+    font-weight: 500;
+    font-size: 16px;
+    background: none;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.authLinkMovil:hover {
+    color: #FFE5B4;
+    padding-left: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.authLinkMovil:last-child {
+    border-bottom: none;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .header {
+        height: 80px;
+        padding: 1.5% 0;
+    }
+
+    .container {
+        padding: 0 15px;
+    }
+
+    .logoText {
+        font-size: 1.1rem;
+    }
+
+    .navDesktop {
+        display: none;
+    }
+
+    .menuMovil {
+        display: block;
+    }
+
+    .navMovil {
+        display: block;
+        top: 80px;
+        height: calc(100vh - 80px);
+        width: 280px;
+    }
+
+    .authButtons {
+        display: none;
+    }
+
+    .userButton {
+        padding: 6px 10px;
+    }
+
+    .userName {
+        max-width: 80px;
+    }
+
+    .dropdown {
+        right: -10px;
+        min-width: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header {
+        height: 70px;
+        padding: 1% 0;
+    }
+
+    .container {
+        padding: 0 10px;
+    }
+
+    .logoText {
+        display: none;
+    }
+
+    .navMovil {
+        top: 70px;
+        height: calc(100vh - 70px);
+        width: 250px;
+    }
+
+    .dropdown {
+        right: -20px;
+        left: auto;
+        min-width: 160px;
+    }
+}
+
+/* Hover effects para dispositivos con cursor */
+@media (hover: hover) {
+    .navLink:hover,
+    .userButton:hover,
+    .loginButton:hover,
+    .registerButton:hover {
+        transform: translateY(-2px);
+    }
+}

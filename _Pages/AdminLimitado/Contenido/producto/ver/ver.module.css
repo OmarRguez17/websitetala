@@ -1,0 +1,1017 @@
+/* ============================================================================
+   VER PRODUCTO - NUEVO DISEÑO COMPACTO TALABARTERÍA RODRÍGUEZ
+   ============================================================================ */
+
+/* Container principal */
+.container {
+  min-height: 100vh;
+  padding: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1E293B;
+  background: #FFFFFF;
+}
+
+/* ============================================================================
+   HEADER COMPACTO
+   ============================================================================ */
+
+.header {
+  background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+  border-radius: 12px;
+  padding: 24px;
+  color: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  margin-bottom: 20px;
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerInfo {
+  flex: 1;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  opacity: 0.9;
+  margin-bottom: 8px;
+}
+
+.breadcrumb ion-icon {
+  font-size: 10px;
+}
+
+.titulo {
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.metadatos {
+  display: flex;
+  gap: 16px;
+  opacity: 0.9;
+  font-size: 12px;
+}
+
+.metadato {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.metadato ion-icon {
+  font-size: 14px;
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+}
+
+.btnVolver,
+.btnEditar,
+.btnEliminar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px;
+  justify-content: center;
+}
+
+.btnVolver {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #FFFFFF;
+}
+
+.btnEditar {
+  background: rgba(255,255,255,0.9);
+  color: #D4AF37;
+}
+
+.btnEliminar {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+.btnVolver:hover:not(:disabled),
+.btnEditar:hover:not(:disabled),
+.btnEliminar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.btnEliminar:hover:not(:disabled) {
+  background: #DC2626;
+}
+
+/* ============================================================================
+   LAYOUT PRINCIPAL - GRID EFICIENTE
+   ============================================================================ */
+
+.mainContent {
+  display: grid;
+  grid-template-columns: 450px 1fr 300px;
+  grid-template-rows: auto auto;
+  grid-template-areas: 
+    "galeria info-basica estadisticas"
+    "galeria info-detallada configuracion";
+  gap: 20px;
+  align-items: start;
+}
+
+/* ============================================================================
+   SECCIÓN DE GALERÍA - COMPACTA
+   ============================================================================ */
+
+.galeriaSection {
+  grid-area: galeria;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.imagenPrincipalContainer {
+  margin-bottom: 12px;
+}
+
+.imagenPrincipal {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #F9FAFB;
+  cursor: pointer;
+  border: 1px solid #E5E7EB;
+}
+
+.imagenPrincipal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.imagenPrincipal:hover img {
+  transform: scale(1.03);
+}
+
+.badgePrincipal {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #FFFFFF;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  z-index: 3;
+}
+
+.btnZoom {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.imagenPrincipal:hover .btnZoom {
+  opacity: 1;
+}
+
+.btnZoom ion-icon {
+  font-size: 16px;
+  color: #1E293B;
+}
+
+.navImagen {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.9);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+.imagenPrincipal:hover .navImagen {
+  opacity: 1;
+}
+
+.navAnterior {
+  left: 8px;
+}
+
+.navSiguiente {
+  right: 8px;
+}
+
+.navImagen ion-icon {
+  font-size: 16px;
+  color: #1E293B;
+}
+
+.indicadorImagenes {
+  text-align: center;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.thumbnail {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.thumbnail:hover,
+.thumbnailActivo {
+  border-color: #D4AF37;
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.iconoPrincipal {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 16px;
+  height: 16px;
+  background: #D4AF37;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 8px;
+}
+
+.sinImagenes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: #6B7280;
+  border: 2px dashed #D1D5DB;
+  border-radius: 8px;
+}
+
+.sinImagenes ion-icon {
+  font-size: 48px;
+  margin-bottom: 12px;
+  opacity: 0.5;
+}
+
+.sinImagenes h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #374151;
+}
+
+/* ============================================================================
+   INFORMACIÓN BÁSICA - COMPACTA Y EFICIENTE
+   ============================================================================ */
+
+.infoBasica {
+  grid-area: info-basica;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.infoDetallada {
+  grid-area: info-detallada;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.estadisticasSeccion {
+  grid-area: estadisticas;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.configuracionSeccion {
+  grid-area: configuracion;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.infoCard {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.infoCard:hover {
+  border-color: #D4AF37;
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+.cardHeader {
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.cardHeader h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1F2937;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cardHeader ion-icon {
+  font-size: 16px;
+  color: #D4AF37;
+}
+
+.cardContent {
+  padding: 16px;
+}
+
+/* ============================================================================
+   CAMPOS COMPACTOS
+   ============================================================================ */
+
+.campo {
+  margin-bottom: 12px;
+}
+
+.campo:last-child {
+  margin-bottom: 0;
+}
+
+.campo label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.valor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #1F2937;
+  font-weight: 500;
+}
+
+.valor ion-icon {
+  font-size: 14px;
+  color: #D4AF37;
+}
+
+.descripcionDetallada {
+  background: #F9FAFB;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #4B5563;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+/* ============================================================================
+   PRECIOS DESTACADOS
+   ============================================================================ */
+
+.preciosContainer {
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF7E6 100%);
+  border: 1px solid #F59E0B;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.precio {
+  font-size: 24px;
+  font-weight: 800;
+  color: #059669;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.precioTachado {
+  text-decoration: line-through;
+  color: #9CA3AF;
+  font-size: 16px;
+}
+
+.precioDescuento {
+  font-size: 28px;
+  font-weight: 900;
+  color: #DC2626;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.badgeDescuento {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  color: #FFFFFF;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ahorro {
+  font-size: 14px;
+  font-weight: 600;
+  color: #059669;
+  margin-top: 8px;
+  display: block;
+}
+
+/* ============================================================================
+   STOCK VISUAL
+   ============================================================================ */
+
+.stockContainer {
+  text-align: center;
+}
+
+.stockInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.stockNumero {
+  font-size: 32px;
+  font-weight: 900;
+  color: #1F2937;
+  line-height: 1;
+}
+
+.estadoStock {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #FFFFFF;
+}
+
+.sku {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4B5563;
+  text-align: center;
+}
+
+/* ============================================================================
+   ESPECIFICACIONES EN GRID
+   ============================================================================ */
+
+.especificaciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.especificacion {
+  text-align: center;
+  padding: 12px;
+  background: #F9FAFB;
+  border-radius: 6px;
+  border: 1px solid #E5E7EB;
+}
+
+.especificacionIcono {
+  color: #D4AF37;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.especificacionValor {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1F2937;
+  margin-bottom: 2px;
+}
+
+.especificacionLabel {
+  font-size: 10px;
+  color: #6B7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sinDatos {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px;
+  color: #6B7280;
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* ============================================================================
+   ESTADOS COMPACTOS
+   ============================================================================ */
+
+.estadosContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.estadoItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: #F9FAFB;
+  border-radius: 6px;
+  border: 1px solid #E5E7EB;
+}
+
+.estadoBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.estadoBadge.activo {
+  background: #D1FAE5;
+  color: #065F46;
+}
+
+.estadoBadge.inactivo {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+.estadoBadge.destacado {
+  background: #FEF7E6;
+  color: #92400E;
+}
+
+.estadoBadge.nuevo {
+  background: #FEE2E2;
+  color: #991B1B;
+}
+
+.estadoBadge.normal {
+  background: #F3F4F6;
+  color: #6B7280;
+}
+
+.estadoItem small {
+  font-size: 10px;
+  color: #6B7280;
+}
+
+/* ============================================================================
+   ESTADÍSTICAS EN CARDS PEQUEÑAS
+   ============================================================================ */
+
+.estadisticas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.estadistica {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(135deg, #F9FAFB 0%, #F3F4F6 100%);
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.estadistica:hover {
+  border-color: #D4AF37;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF7E6 100%);
+}
+
+.estadisticaIcono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  border-radius: 8px;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.estadisticaIcono ion-icon {
+  font-size: 18px;
+}
+
+.estadisticaInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+}
+
+.estadisticaNumero {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1F2937;
+  line-height: 1;
+}
+
+.estadisticaLabel {
+  font-size: 10px;
+  color: #6B7280;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+   MODAL SIMPLE
+   ============================================================================ */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modalContent {
+  position: relative;
+  max-width: 80vw;
+  max-height: 80vh;
+  background: #FFFFFF;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.btnCerrarModal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  background: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 50%;
+  color: #FFFFFF;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.btnCerrarModal ion-icon {
+  font-size: 16px;
+}
+
+.modalImagen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  max-height: 70vh;
+}
+
+.modalImagen img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.modalNavegacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px;
+  background: #F9FAFB;
+  border-top: 1px solid #E5E7EB;
+}
+
+.modalNavegacion button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #D4AF37;
+  border: none;
+  border-radius: 6px;
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.modalNavegacion span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+/* ============================================================================
+   ESTADOS DE CARGA Y ERROR COMPACTOS
+   ============================================================================ */
+
+.loadingContainer,
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  padding: 40px;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+}
+
+.loadingContainer .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #F3F4F6;
+  border-top: 3px solid #D4AF37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+.errorIcon {
+  font-size: 48px;
+  color: #EF4444;
+  margin-bottom: 16px;
+}
+
+.loadingContainer h2,
+.errorContainer h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 8px;
+}
+
+.loadingContainer p,
+.errorContainer p {
+  font-size: 14px;
+  color: #6B7280;
+  margin-bottom: 20px;
+}
+
+.errorActions {
+  display: flex;
+  gap: 12px;
+}
+
+.btnReintentar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #D4AF37;
+  border: none;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ============================================================================
+   SPINNER GLOBAL
+   ============================================================================ */
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #FFFFFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN OPTIMIZADO
+   ============================================================================ */
+
+@media (max-width: 1400px) {
+  .mainContent {
+    grid-template-columns: 400px 1fr 280px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .mainContent {
+    grid-template-columns: 350px 1fr 250px;
+  }
+}
+
+@media (max-width: 992px) {
+  .mainContent {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+      "galeria info-basica"
+      "estadisticas configuracion"
+      "info-detallada info-detallada";
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+  
+  .mainContent {
+    grid-template-columns: 1fr;
+    grid-template-areas: 
+      "galeria"
+      "info-basica"
+      "estadisticas"
+      "configuracion"
+      "info-detallada";
+    gap: 16px;
+  }
+  
+  .headerContent {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .headerActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  
+  .titulo {
+    font-size: 22px;
+  }
+  
+  .metadatos {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .btnVolver,
+  .btnEditar,
+  .btnEliminar {
+    min-width: 80px;
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .especificaciones {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 12px;
+  }
+  
+  .header {
+    padding: 16px;
+  }
+  
+  .titulo {
+    font-size: 18px;
+  }
+  
+  .headerActions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .btnVolver,
+  .btnEditar,
+  .btnEliminar {
+    width: 100%;
+  }
+  
+  .thumbnails {
+    grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  }
+  
+  .estadistica {
+    padding: 8px;
+  }
+  
+  .estadisticaIcono {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .estadisticaIcono ion-icon {
+    font-size: 16px;
+  }
+}

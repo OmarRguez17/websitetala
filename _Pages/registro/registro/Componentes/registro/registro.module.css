@@ -1,0 +1,1192 @@
+/* Registro Page - Diseño Moderno y Estructurado */
+.registroPage {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Card Principal */
+.card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 48px 40px;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.08),
+    0 10px 30px rgba(0, 0, 0, 0.04),
+    0 1px 0 rgba(255, 255, 255, 0.8) inset;
+  border: 1px solid rgba(226, 232, 240, 0.6);
+  animation: slideInUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #B8860B, #DAA520, #F4D03F);
+  border-radius: 24px 24px 0 0;
+}
+
+/* Header Section */
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, #B8860B 0%, #DAA520 50%, #F4D03F 100%);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24px;
+  box-shadow: 
+    0 12px 24px rgba(184, 134, 11, 0.25),
+    0 4px 12px rgba(184, 134, 11, 0.15);
+  position: relative;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+.logo ion-icon {
+  font-size: 32px;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.titulo {
+  font-size: 32px;
+  font-weight: 800;
+  color: #1a202c;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.subtitulo {
+  color: #64748b;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Messages */
+.successMessage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(74, 222, 128, 0.1));
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 16px;
+  color: #059669;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  animation: slideInDown 0.4s ease-out;
+}
+
+.successMessage ion-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1), rgba(248, 113, 113, 0.1));
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  border-radius: 16px;
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 24px;
+  animation: slideInDown 0.4s ease-out;
+}
+
+.errorMessage ion-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+/* Formulario */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.filaInputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.grupoInput {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.etiqueta {
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+  margin-bottom: 4px;
+  letter-spacing: 0.025em;
+}
+
+.contenedorInput {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.contenedorInput ion-icon:first-child {
+  position: absolute;
+  left: 16px;
+  color: #9ca3af;
+  font-size: 18px;
+  z-index: 2;
+  transition: color 0.25s ease;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  padding: 16px 52px 16px 48px;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  font-size: 16px;
+  color: #374151;
+  background: #ffffff;
+  transition: all 0.25s ease;
+  font-weight: 400;
+  box-sizing: border-box;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #B8860B;
+  box-shadow: 0 0 0 4px rgba(184, 134, 11, 0.1);
+  background: #fffef7;
+}
+
+.input:focus ~ .contenedorInput ion-icon:first-child,
+.contenedorInput:focus-within ion-icon:first-child {
+  color: #B8860B;
+}
+
+.inputError {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+  background: #fef2f2;
+}
+
+.input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f9fafb;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+  font-weight: 400;
+}
+
+.botonMostrar {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.botonMostrar:hover {
+  color: #B8860B;
+  background: rgba(184, 134, 11, 0.1);
+}
+
+.botonMostrar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.botonMostrar ion-icon {
+  font-size: 18px;
+  display: block;
+}
+
+/* Para inputs que NO tienen botón de mostrar contraseña */
+.contenedorInput:not(:has(.botonMostrar)) .input {
+  padding-right: 16px;
+}
+
+/* Fortaleza de Contraseña */
+.fortalezaContrasena {
+  margin-top: 12px;
+  padding: 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+.barraFortaleza {
+  width: 100%;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.rellenoFortaleza {
+  height: 100%;
+  border-radius: 3px;
+  transition: all 0.4s ease;
+}
+
+.rellenoFortaleza.debil {
+  width: 33%;
+  background: linear-gradient(90deg, #ef4444, #f87171);
+}
+
+.rellenoFortaleza.medio {
+  width: 66%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.rellenoFortaleza.fuerte {
+  width: 100%;
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
+
+.requisitos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.requisitos span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  transition: color 0.25s ease;
+}
+
+.valido {
+  color: #059669;
+}
+
+.invalido {
+  color: #6b7280;
+}
+
+.requisitos span ion-icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+/* Checkboxes */
+.seccionCheckbox {
+  margin: 8px 0;
+}
+
+.etiquetaCheckbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  line-height: 1.6;
+}
+
+.inputCheckbox {
+  display: none;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.25s ease;
+  background: #ffffff;
+  margin-top: 2px;
+}
+
+.inputCheckbox:checked + .checkbox {
+  background: linear-gradient(135deg, #B8860B, #DAA520);
+  border-color: #B8860B;
+  box-shadow: 0 2px 8px rgba(184, 134, 11, 0.3);
+}
+
+.inputCheckbox:checked + .checkbox::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.textoCheckbox {
+  font-size: 14px;
+  color: #4b5563;
+  font-weight: 400;
+}
+
+.enlace {
+  color: #B8860B;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.25s ease;
+}
+
+.enlace:hover {
+  color: #9a7308;
+  text-decoration: underline;
+}
+
+/* Botón Principal */
+.botonPrincipal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #B8860B 0%, #DAA520 50%, #F4D03F 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 8px 20px rgba(184, 134, 11, 0.3),
+    0 2px 4px rgba(184, 134, 11, 0.2);
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.025em;
+}
+
+.botonPrincipal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.botonPrincipal:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 12px 28px rgba(184, 134, 11, 0.4),
+    0 4px 8px rgba(184, 134, 11, 0.3);
+}
+
+.botonPrincipal:hover:not(:disabled)::before {
+  left: 100%;
+}
+
+.botonPrincipal:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.botonPrincipal:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.botonPrincipal ion-icon {
+  font-size: 20px;
+}
+
+.botonPrincipal span {
+  font-weight: 700;
+}
+
+/* Separador */
+.separador {
+  position: relative;
+  text-align: center;
+  margin: 32px 0 24px 0;
+}
+
+.separador::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e2e8f0 20%, #e2e8f0 80%, transparent);
+}
+
+.textoSeparador {
+  background: #ffffff;
+  padding: 0 20px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+/* Botones Sociales */
+.botonesSociales {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.botonSocial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 24px;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+}
+
+.botonSocial:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f9fafb;
+  color: #9ca3af;
+}
+
+.botonSocial:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.botonGoogle {
+  color: #4285f4;
+  border-color: rgba(66, 133, 244, 0.2);
+}
+
+.botonGoogle:not(:disabled):hover {
+  background: rgba(66, 133, 244, 0.03);
+  border-color: rgba(66, 133, 244, 0.3);
+}
+
+.botonFacebook {
+  color: #1877f2;
+  border-color: rgba(24, 119, 242, 0.2);
+}
+
+.botonFacebook:not(:disabled):hover {
+  background: rgba(24, 119, 242, 0.03);
+  border-color: rgba(24, 119, 242, 0.3);
+}
+
+.botonSocial ion-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.botonSocial span {
+  font-weight: 600;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.textoFooter {
+  color: #64748b;
+  font-size: 15px;
+  margin: 0;
+  font-weight: 400;
+}
+
+.enlaceLogin {
+  color: #B8860B;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.enlaceLogin:hover {
+  color: #9a7308;
+}
+
+.enlaceLogin::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #B8860B, #DAA520);
+  transition: width 0.3s ease;
+}
+
+.enlaceLogin:hover::after {
+  width: 100%;
+}
+
+/* Loading Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid #ffffff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* ===============================
+   ESTILOS DEL MODAL FLOTANTE
+   =============================== */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modalContent {
+  background: #ffffff;
+  border-radius: 24px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 
+    0 25px 50px rgba(0, 0, 0, 0.25),
+    0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: slideInModal 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+.modalContent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #10b981, #34d399, #6ee7b7);
+  border-radius: 24px 24px 0 0;
+}
+
+.botonCerrarModal {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.botonCerrarModal:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  transform: scale(1.1);
+}
+
+.botonCerrarModal ion-icon {
+  font-size: 20px;
+}
+
+.modalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  border-radius: 50%;
+  margin: 40px auto 24px;
+  box-shadow: 
+    0 16px 32px rgba(16, 185, 129, 0.25),
+    0 4px 12px rgba(16, 185, 129, 0.15);
+  animation: pulse 2s infinite;
+}
+
+.modalIcon ion-icon {
+  font-size: 44px;
+  color: #ffffff;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.modalTitulo {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 16px 0;
+  letter-spacing: -0.025em;
+  padding: 0 60px;
+}
+
+.modalTexto {
+  text-align: center;
+  color: #64748b;
+  font-size: 16px;
+  margin: 0 0 12px 0;
+  padding: 0 40px;
+  line-height: 1.5;
+}
+
+.correoDestacado {
+  text-align: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(52, 211, 153, 0.1));
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 16px 40px 24px;
+  font-weight: 600;
+  color: #059669;
+  font-size: 16px;
+  word-break: break-all;
+}
+
+.modalInstrucciones {
+  padding: 0 40px;
+  margin-bottom: 24px;
+}
+
+.instruccion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 14px;
+  color: #4b5563;
+}
+
+.instruccion ion-icon {
+  font-size: 20px;
+  color: #10b981;
+  flex-shrink: 0;
+}
+
+.modalAdvertencia {
+  background: rgba(251, 146, 60, 0.1);
+  border: 1px solid rgba(251, 146, 60, 0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin: 0 40px 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #c2410c;
+}
+
+.modalAdvertencia ion-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.modalBotones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 40px 32px;
+}
+
+.botonModalPrincipal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #10b981, #34d399);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.botonModalPrincipal:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+}
+
+.botonModalPrincipal ion-icon {
+  font-size: 18px;
+}
+
+.botonModalSecundario {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 24px;
+  background: transparent;
+  color: #6b7280;
+  border: 2px solid #e5e7eb;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.botonModalSecundario:hover {
+  background: #f8fafc;
+  border-color: #d1d5db;
+  color: #4b5563;
+}
+
+.botonModalSecundario ion-icon {
+  font-size: 18px;
+}
+
+.modalFooter {
+  text-align: center;
+  padding: 0 40px 40px;
+  border-top: 1px solid #f1f5f9;
+  margin-top: 16px;
+  padding-top: 20px;
+}
+
+.modalFooter p {
+  color: #9ca3af;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Animaciones del Modal */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInModal {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes spin {
+  0% { 
+    transform: rotate(0deg); 
+  }
+  100% { 
+    transform: rotate(360deg); 
+  }
+}
+
+/* Animaciones principales */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .registroPage {
+    padding: 20px 12px;
+  }
+
+  .card {
+    padding: 36px 28px;
+    border-radius: 20px;
+  }
+
+  .titulo {
+    font-size: 28px;
+  }
+
+  .subtitulo {
+    font-size: 15px;
+  }
+
+  .filaInputs {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .formulario {
+    gap: 20px;
+  }
+
+  .botonesSociales {
+    gap: 12px;
+  }
+
+  .botonSocial {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+
+  .logo {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+  }
+
+  .logo ion-icon {
+    font-size: 28px;
+  }
+
+  /* Modal responsive */
+  .modalContent {
+    margin: 20px;
+    border-radius: 20px;
+  }
+
+  .modalTitulo {
+    font-size: 24px;
+    padding: 0 50px;
+  }
+
+  .modalTexto {
+    font-size: 15px;
+    padding: 0 30px;
+  }
+
+  .correoDestacado {
+    margin: 16px 30px 24px;
+    font-size: 15px;
+  }
+
+  .modalInstrucciones {
+    padding: 0 30px;
+  }
+
+  .modalAdvertencia {
+    margin: 0 30px 32px;
+  }
+
+  .modalBotones {
+    padding: 0 30px 32px;
+  }
+
+  .modalFooter {
+    padding: 0 30px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+
+  .titulo {
+    font-size: 24px;
+  }
+
+  .subtitulo {
+    font-size: 14px;
+  }
+
+  .header {
+    margin-bottom: 32px;
+  }
+
+  .logo {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 16px;
+  }
+
+  .logo ion-icon {
+    font-size: 24px;
+  }
+
+  .input {
+    padding: 14px 48px 14px 44px;
+    font-size: 16px;
+  }
+
+  .botonPrincipal {
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+
+  .formulario {
+    gap: 18px;
+  }
+
+  .fortalezaContrasena {
+    padding: 12px;
+  }
+
+  .requisitos span {
+    font-size: 12px;
+  }
+
+  .textoCheckbox {
+    font-size: 13px;
+  }
+
+  /* Modal móvil */
+  .modalOverlay {
+    padding: 10px;
+  }
+
+  .modalContent {
+    border-radius: 16px;
+  }
+
+  .modalIcon {
+    width: 72px;
+    height: 72px;
+    margin: 30px auto 20px;
+  }
+
+  .modalIcon ion-icon {
+    font-size: 36px;
+  }
+
+  .modalTitulo {
+    font-size: 22px;
+    padding: 0 40px;
+  }
+
+  .modalTexto {
+    font-size: 14px;
+    padding: 0 25px;
+  }
+
+  .correoDestacado {
+    margin: 16px 25px 20px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  .modalInstrucciones {
+    padding: 0 25px;
+  }
+
+  .instruccion {
+    font-size: 13px;
+    padding: 10px 0;
+  }
+
+  .modalAdvertencia {
+    margin: 0 25px 28px;
+    font-size: 12px;
+  }
+
+  .modalBotones {
+    padding: 0 25px 28px;
+    gap: 10px;
+  }
+
+  .botonModalPrincipal {
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  .botonModalSecundario {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+
+  .modalFooter {
+    padding: 0 25px 25px;
+    padding-top: 15px;
+  }
+
+  .modalFooter p {
+    font-size: 12px;
+  }
+
+  .botonCerrarModal {
+    top: 15px;
+    right: 15px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .botonCerrarModal ion-icon {
+    font-size: 18px;
+  }
+}
+
+/* Estados de focus para accesibilidad */
+.botonPrincipal:focus-visible,
+.botonMostrar:focus-visible,
+.enlace:focus-visible,
+.enlaceLogin:focus-visible,
+.botonSocial:focus-visible,
+.botonModalPrincipal:focus-visible,
+.botonModalSecundario:focus-visible,
+.botonCerrarModal:focus-visible {
+  outline: 2px solid #B8860B;
+  outline-offset: 2px;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .card,
+  .modalContent {
+    border: 2px solid #000000;
+    background: #ffffff;
+  }
+  
+  .input {
+    border-color: #000000;
+  }
+  
+  .botonPrincipal,
+  .botonModalPrincipal {
+    background: #000000;
+    border: 2px solid #000000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .successMessage,
+  .errorMessage,
+  .botonPrincipal,
+  .botonSocial,
+  .logo,
+  .modalOverlay,
+  .modalContent,
+  .modalIcon {
+    animation: none;
+  }
+  
+  .botonPrincipal::before {
+    display: none;
+  }
+  
+  .rellenoFortaleza,
+  .input,
+  .botonMostrar,
+  .checkbox,
+  .spinner {
+    transition: none;
+  }
+  
+  .spinner {
+    animation: none;
+    border-top-color: transparent;
+  }
+}

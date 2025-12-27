@@ -1,0 +1,381 @@
+/* Main Content */
+.mainContent {
+  min-height: 100vh;
+  padding-top: 90px;
+  font-family: 'Poppins', sans-serif;
+  background: #ffffff;
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Hero Section */
+.heroSection {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin-top: -140px;
+  padding-top: 140px;
+  contain: layout style paint;
+}
+
+/* Sidebar Derecho */
+.rightSidebar {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sideButton {
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, #B8860B, #DAA520);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(184, 134, 11, 0.3);
+  border: 3px solid #ffffff;
+  position: relative;
+  overflow: visible; /* Para que el contador sea visible */
+}
+
+.sideButton:hover {
+  transform: scale(1.05); /* Reducido para evitar conflictos con el contador */
+  box-shadow: 0 6px 25px rgba(184, 134, 11, 0.4);
+}
+
+.sideButton ion-icon {
+  font-size: 1.4rem;
+  z-index: 1;
+}
+
+/* ✅ CONTADOR PRINCIPAL - Estable y visible */
+.contador {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: white;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  z-index: 10;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  /* Animación suave y estable */
+  animation: contadorPulse 3s ease-in-out infinite;
+  transform: scale(1);
+  transition: transform 0.2s ease;
+}
+
+/* ✅ ANIMACIÓN SUAVE para el contador */
+@keyframes contadorPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 3px 12px rgba(220, 38, 38, 0.6);
+  }
+}
+
+/* ✅ CONTADOR PARA NÚMEROS GRANDES (10-99) */
+.contador.large {
+  min-width: 24px;
+  height: 22px;
+  font-size: 10px;
+  top: -7px;
+  right: -8px;
+  border-radius: 11px;
+}
+
+/* ✅ CONTADOR PARA NÚMEROS MUY GRANDES (99+) */
+.contador.extraLarge {
+  min-width: 28px;
+  height: 20px;
+  border-radius: 10px;
+  font-size: 9px;
+  top: -6px;
+  right: -10px;
+  font-weight: 800;
+}
+
+/* ✅ EVITAR CONFLICTOS CON HOVER */
+.sideButton:hover .contador {
+  animation-play-state: paused; /* Pausar animación en hover */
+  transform: scale(1.05); /* Escala consistente */
+}
+
+/* ✅ ESTADO ACTIVO del botón */
+.sideButton:active {
+  transform: scale(0.98);
+}
+
+.sideButton:active .contador {
+  transform: scale(1);
+}
+
+/* Contenedores de secciones */
+.heroContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.heroContainer > * {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .mainContent {
+    padding-top: 90px;
+  }
+  
+  .heroSection {
+    margin-top: -90px;
+    padding-top: 90px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    padding-top: 80px;
+  }
+  
+  .heroSection {
+    margin-top: -80px;
+    padding-top: 80px;
+    min-height: 100vh;
+  }
+  
+  .rightSidebar {
+    right: 15px;
+    gap: 10px;
+  }
+  
+  .sideButton {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .sideButton ion-icon {
+    font-size: 1.3rem;
+  }
+
+  /* ✅ CONTADOR RESPONSIVE TABLET */
+  .contador {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+    top: -5px;
+    right: -5px;
+  }
+
+  .contador.large {
+    min-width: 22px;
+    height: 20px;
+    font-size: 9px;
+    top: -6px;
+    right: -7px;
+  }
+
+  .contador.extraLarge {
+    min-width: 26px;
+    height: 18px;
+    font-size: 8px;
+    top: -5px;
+    right: -9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContent {
+    padding-top: 70px;
+  }
+  
+  .heroSection {
+    margin-top: -70px;
+    padding-top: 70px;
+  }
+  
+  .rightSidebar {
+    right: 10px;
+    gap: 8px;
+  }
+  
+  .sideButton {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .sideButton ion-icon {
+    font-size: 1.2rem;
+  }
+
+  /* ✅ CONTADOR RESPONSIVE MÓVIL */
+  .contador {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9px;
+    top: -4px;
+    right: -4px;
+    border-width: 1px;
+  }
+
+  .contador.large {
+    min-width: 20px;
+    height: 18px;
+    font-size: 8px;
+    top: -5px;
+    right: -6px;
+  }
+
+  .contador.extraLarge {
+    min-width: 24px;
+    height: 16px;
+    font-size: 7px;
+    top: -4px;
+    right: -8px;
+  }
+}
+
+/* Landscape móvil */
+@media (max-width: 768px) and (orientation: landscape) {
+  .heroSection {
+    min-height: 100vh;
+  }
+}
+
+/* ✅ HOVER EFFECTS para dispositivos con cursor */
+@media (hover: hover) {
+  .sideButton:hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* ✅ ACCESIBILIDAD - Reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .sideButton {
+    transition: none !important;
+  }
+  
+  .contador {
+    animation: none !important;
+  }
+}
+
+/* ✅ DISPOSITIVOS TÁCTILES */
+@media (pointer: coarse) {
+  .sideButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  
+  /* Hacer el contador un poco más grande en táctil */
+  .contador {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+}
+
+/* ✅ PANTALLAS GRANDES */
+@media (min-width: 1400px) {
+  .rightSidebar {
+    right: 30px;
+  }
+  
+  .sideButton {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .sideButton ion-icon {
+    font-size: 1.5rem;
+  }
+  
+  .contador {
+    min-width: 22px;
+    height: 22px;
+    font-size: 12px;
+    top: -7px;
+    right: -7px;
+  }
+
+  .contador.large {
+    min-width: 26px;
+    height: 24px;
+    top: -8px;
+    right: -9px;
+  }
+
+  .contador.extraLarge {
+    min-width: 30px;
+    height: 22px;
+    top: -7px;
+    right: -11px;
+  }
+}
+
+/* ✅ EVITAR INTERFERENCIAS */
+.sideButton * {
+  pointer-events: none; /* Evitar clicks accidentales en el contador */
+}
+
+.sideButton {
+  pointer-events: auto; /* Mantener clicks en el botón principal */
+}
+
+/* ✅ ASEGURAR VISIBILIDAD del contador */
+.contador {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  cursor: inherit;
+  will-change: transform;
+}
+
+/* ✅ COMPATIBILIDAD con navegadores antiguos */
+.contador {
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -webkit-box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  -moz-box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  -webkit-animation: contadorPulse 3s ease-in-out infinite;
+  -moz-animation: contadorPulse 3s ease-in-out infinite;
+}
+
+/* ✅ FALLBACK para navegadores sin soporte de gradientes */
+@supports not (background: linear-gradient(135deg, #dc2626, #ef4444)) {
+  .contador {
+    background: #dc2626;
+  }
+}

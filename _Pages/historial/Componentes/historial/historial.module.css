@@ -1,0 +1,1025 @@
+/* ============================================================================
+   HISTORIAL DE COMPRAS - DISEÑO PREMIUM CON FONDO BLANCO
+   ============================================================================ */
+
+/* Container principal */
+.container {
+    min-height: 100vh;
+    background: #ffffff;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(184, 134, 11, 0.02) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(218, 165, 32, 0.02) 0%, transparent 50%);
+    padding: 20px;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #333333;
+}
+
+/* ============================================================================
+   LOADING STATES
+   ============================================================================ */
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 70vh;
+    gap: 25px;
+    color: #6c757d;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 4px solid rgba(184, 134, 11, 0.1);
+    border-left: 4px solid #B8860B;
+    border-radius: 50%;
+    animation: spin 1.2s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #6c757d;
+    margin: 0;
+}
+
+/* ============================================================================
+   HEADER SECTION
+   ============================================================================ */
+
+.header {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 50%, #B8860B 100%);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 
+        0 12px 40px rgba(184, 134, 11, 0.25),
+        0 4px 16px rgba(184, 134, 11, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(0, 0, 0, 0.05) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.headerContent {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.title ion-icon {
+    font-size: 2.4rem;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.headerInfo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.userBadge,
+.guestBadge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: white;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.userBadge {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.3), rgba(25, 135, 84, 0.3));
+}
+
+.guestBadge {
+    background: linear-gradient(135deg, rgba(108, 117, 125, 0.3), rgba(73, 80, 87, 0.3));
+    color: white !important;
+}
+
+.accountMessage,
+.guestMessage {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 15px;
+    color: white;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+}
+
+.accountMessage {
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.2), rgba(25, 135, 84, 0.2));
+}
+
+.guestMessage {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.2), rgba(255, 143, 0, 0.2));
+}
+
+.accountMessage ion-icon,
+.guestMessage ion-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.cartLink,
+.loginLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cartLink:hover,
+.loginLink:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================================================================
+   MAIN CONTENT
+   ============================================================================ */
+
+.mainContent {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    border: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+/* ============================================================================
+   ERROR MESSAGE
+   ============================================================================ */
+
+.errorMessage {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.15));
+    border: 2px solid rgba(220, 53, 69, 0.3);
+    color: #dc3545;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    font-weight: 600;
+    position: relative;
+}
+
+.errorMessage ion-icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.closeError {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    margin-left: auto;
+}
+
+.closeError:hover {
+    background: rgba(220, 53, 69, 0.1);
+    transform: scale(1.1);
+}
+
+/* ============================================================================
+   EMPTY HISTORY
+   ============================================================================ */
+
+.emptyHistory {
+    text-align: center;
+    padding: 80px 20px;
+    color: #6c757d;
+}
+
+.emptyIcon {
+    margin-bottom: 30px;
+}
+
+.emptyIcon ion-icon {
+    font-size: 6rem;
+    color: #B8860B;
+    opacity: 0.7;
+}
+
+.emptyHistory h2 {
+    font-size: 2rem;
+    color: #333333;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+}
+
+.emptyHistory p {
+    font-size: 1.1rem;
+    color: #6c757d;
+    margin: 0 0 30px 0;
+    line-height: 1.6;
+}
+
+.emptyActions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.shopButton,
+.loginButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.shopButton {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+    color: white;
+}
+
+.loginButton {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+}
+
+.shopButton:hover,
+.loginButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ============================================================================
+   HISTORY LIST
+   ============================================================================ */
+
+.historyList {
+    margin-top: 20px;
+}
+
+.listHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    color: #333333;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sectionTitle ion-icon {
+    color: #B8860B;
+    font-size: 1.6rem;
+}
+
+.count {
+    color: #6c757d;
+    font-weight: 500;
+    font-size: 1.2rem;
+}
+
+.clearButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.clearButton:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+}
+
+/* ============================================================================
+   HISTORY ITEMS
+   ============================================================================ */
+
+.historyItem {
+    background: #ffffff;
+    border: 2px solid rgba(184, 134, 11, 0.1);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.historyItem:hover {
+    border-color: rgba(184, 134, 11, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.orderHeader {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    gap: 20px;
+    align-items: center;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(184, 134, 11, 0.02), rgba(218, 165, 32, 0.02));
+    border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+.orderInfo {
+    min-width: 0;
+}
+
+.orderId {
+    font-size: 1.2rem;
+    color: #333333;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+}
+
+.orderDate {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin: 0;
+    font-weight: 500;
+}
+
+.orderStatus {
+    display: flex;
+    align-items: center;
+}
+
+.statusBadge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.statusBadge ion-icon {
+    font-size: 1rem;
+}
+
+.orderTotal {
+    text-align: right;
+}
+
+.totalLabel {
+    display: block;
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+.totalAmount {
+    font-size: 1.4rem;
+    color: #B8860B;
+    font-weight: 700;
+}
+
+.toggleButton {
+    width: 40px;
+    height: 40px;
+    background: rgba(184, 134, 11, 0.1);
+    border: 2px solid rgba(184, 134, 11, 0.2);
+    border-radius: 50%;
+    color: #B8860B;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toggleButton:hover {
+    background: rgba(184, 134, 11, 0.2);
+    border-color: #B8860B;
+    transform: scale(1.1);
+}
+
+.toggleButton ion-icon {
+    font-size: 1.2rem;
+}
+
+/* ============================================================================
+   ORDER DETAILS
+   ============================================================================ */
+
+.orderDetails {
+    padding: 25px;
+    background: #ffffff;
+    border-top: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+.customerInfo,
+.productsList,
+.orderSummary,
+.paymentInfo,
+.additionalInfo {
+    margin-bottom: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(184, 134, 11, 0.01), rgba(218, 165, 32, 0.01));
+    border: 1px solid rgba(184, 134, 11, 0.1);
+    border-radius: 12px;
+}
+
+.customerInfo h5,
+.productsList h5,
+.orderSummary h5,
+.paymentInfo h6,
+.additionalInfo h6 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    color: #333333;
+    font-weight: 600;
+    margin: 0 0 15px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+.customerInfo h5 ion-icon,
+.productsList h5 ion-icon,
+.orderSummary h5 ion-icon,
+.paymentInfo h6 ion-icon,
+.additionalInfo h6 ion-icon {
+    color: #B8860B;
+    font-size: 1.2rem;
+}
+
+.customerData {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 10px;
+}
+
+.customerData p {
+    margin: 0;
+    padding: 8px 0;
+    font-size: 0.95rem;
+    color: #555555;
+}
+
+.customerData strong {
+    color: #333333;
+    font-weight: 600;
+}
+
+/* ============================================================================
+   PRODUCTS LIST
+   ============================================================================ */
+
+.productItem {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 15px;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.05);
+}
+
+.productItem:last-child {
+    border-bottom: none;
+}
+
+.productImage {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+.productInfo {
+    min-width: 0;
+}
+
+.productInfo h6 {
+    font-size: 1rem;
+    color: #333333;
+    font-weight: 600;
+    margin: 0 0 5px 0;
+    line-height: 1.3;
+}
+
+.productInfo p {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin: 2px 0;
+}
+
+.productTotal {
+    font-size: 1.1rem;
+    color: #B8860B;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* ============================================================================
+   ORDER SUMMARY
+   ============================================================================ */
+
+.summaryRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.95rem;
+}
+
+.summaryRow span:first-child {
+    color: #6c757d;
+}
+
+.summaryRow span:last-child {
+    font-weight: 600;
+    color: #333333;
+}
+
+.freeShipping {
+    color: #28a745;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: rgba(40, 167, 69, 0.1);
+    padding: 2px 8px;
+    border-radius: 8px;
+}
+
+.totalRow {
+    border-top: 2px solid #B8860B;
+    padding-top: 12px;
+    margin-top: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.totalRow span {
+    color: #B8860B;
+}
+
+/* ============================================================================
+   PAYMENT INFO
+   ============================================================================ */
+
+.paymentInfo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.paymentMethod,
+.shippingMethod {
+    padding: 0;
+    background: none;
+    border: none;
+}
+
+.methodBadge {
+    display: inline-block;
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.transactionId {
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin: 5px 0 0 0;
+    font-family: monospace;
+    background: rgba(108, 117, 125, 0.1);
+    padding: 4px 8px;
+    border-radius: 6px;
+    word-break: break-all;
+}
+
+/* ============================================================================
+   ADDITIONAL INFO
+   ============================================================================ */
+
+.trackingInfo,
+.orderNotes {
+    margin-bottom: 15px;
+}
+
+.trackingInfo:last-child,
+.orderNotes:last-child {
+    margin-bottom: 0;
+}
+
+.trackingNumber {
+    display: inline-block;
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 12px;
+    font-family: monospace;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.orderNotes p {
+    background: rgba(108, 117, 125, 0.1);
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin: 0;
+    font-style: italic;
+    color: #555555;
+    line-height: 1.5;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1024px) {
+    .orderHeader {
+        grid-template-columns: 1fr auto auto;
+        gap: 15px;
+    }
+    
+    .orderInfo {
+        grid-column: 1 / -1;
+        margin-bottom: 10px;
+    }
+    
+    .paymentInfo {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header {
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    .headerContent {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .title {
+        font-size: 1.8rem;
+        justify-content: center;
+    }
+    
+    .accountMessage,
+    .guestMessage {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .mainContent {
+        padding: 20px;
+        border-radius: 15px;
+    }
+    
+    .listHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .orderHeader {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .orderTotal {
+        text-align: center;
+    }
+    
+    .toggleButton {
+        margin: 0 auto;
+    }
+    
+    .customerData {
+        grid-template-columns: 1fr;
+    }
+    
+    .productItem {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .productImage {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto;
+    }
+    
+    .productTotal {
+        text-align: center;
+    }
+    
+    .emptyActions {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .header {
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .title {
+        font-size: 1.6rem;
+    }
+    
+    .title ion-icon {
+        font-size: 2rem;
+    }
+    
+    .mainContent {
+        padding: 15px;
+    }
+    
+    .orderDetails {
+        padding: 15px;
+    }
+    
+    .customerInfo,
+    .productsList,
+    .orderSummary,
+    .paymentInfo,
+    .additionalInfo {
+        padding: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .sectionTitle {
+        font-size: 1.3rem;
+    }
+    
+    .orderId {
+        font-size: 1.1rem;
+    }
+    
+    .totalAmount {
+        font-size: 1.2rem;
+    }
+    
+    .statusBadge {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+    
+    .shopButton,
+    .loginButton {
+        padding: 12px 20px;
+        font-size: 1rem;
+    }
+    
+    .userBadge,
+    .guestBadge {
+        padding: 8px 14px;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.historyItem {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+.orderDetails {
+    animation: fadeInUp 0.3s ease-out;
+}
+
+/* ============================================================================
+   ACCESSIBILITY
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .spinner {
+        animation: none !important;
+    }
+    
+    .historyItem,
+    .orderDetails,
+    .toggleButton,
+    .shopButton,
+    .loginButton {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Focus states */
+.toggleButton:focus,
+.shopButton:focus,
+.loginButton:focus,
+.clearButton:focus {
+    outline: 3px solid rgba(184, 134, 11, 0.6);
+    outline-offset: 2px;
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+@media print {
+    .container {
+        background: white !important;
+        box-shadow: none !important;
+    }
+    
+    .header {
+        background: white !important;
+        color: #333333 !important;
+        box-shadow: none !important;
+        border: 1px solid #333333;
+    }
+    
+    .title {
+        color: #333333 !important;
+        text-shadow: none !important;
+    }
+    
+    .toggleButton,
+    .clearButton {
+        display: none !important;
+    }
+    
+    .orderDetails {
+        display: block !important;
+    }
+    
+    .historyItem {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 30px;
+        border: 1px solid #333333;
+    }
+}
+
+/* ============================================================================
+   ESTADOS HOVER MEJORADOS
+   ============================================================================ */
+
+.historyItem:hover .orderHeader {
+    background: linear-gradient(135deg, rgba(184, 134, 11, 0.05), rgba(218, 165, 32, 0.05));
+}
+
+.productItem:hover {
+    background: linear-gradient(135deg, rgba(184, 134, 11, 0.02), rgba(218, 165, 32, 0.02));
+    padding: 15px;
+    margin: 0 -15px;
+    border-radius: 10px;
+}
+
+/* ============================================================================
+   FORZAR FONDO BLANCO EN TODOS LOS ELEMENTOS
+   ============================================================================ */
+
+.container,
+.mainContent,
+.historyItem,
+.orderDetails,
+.customerInfo,
+.productsList,
+.orderSummary,
+.paymentInfo,
+.additionalInfo,
+.emptyHistory {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+/* Texto oscuro para contraste perfecto */
+.title,
+.sectionTitle,
+.orderId,
+.productInfo h6,
+.customerData strong,
+.emptyHistory h2 {
+    color: #333333 !important;
+}
+
+.orderDate,
+.customerData p,
+.productInfo p,
+.emptyHistory p {
+    color: #6c757d !important;
+}
+
+/* FORZAR COLOR BLANCO PARA HISTORIAL LOCAL */
+.guestInfo {
+    color: white !important;
+}
+
+.guestBadge {
+    color: white !important;
+}

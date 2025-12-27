@@ -1,0 +1,1281 @@
+/* ============================================================================
+   MÉTODOS DE ENVÍO - DISEÑO MODERNO TALABARTERÍA RODRÍGUEZ
+   ============================================================================ */
+
+/* Container principal */
+.metodosContainer {
+  min-height: 100vh;
+  padding: 0;
+  max-width: 100%;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1E293B;
+  background: #F8FAFC;
+  position: relative;
+}
+
+/* ============================================================================
+   MENSAJES DE ESTADO
+   ============================================================================ */
+
+.mensaje {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  animation: slideInRight 0.3s ease;
+  max-width: 400px;
+}
+
+.mensajeSuccess {
+  background: #10B981;
+  color: #FFFFFF;
+  border: 1px solid #059669;
+}
+
+.mensajeError {
+  background: #EF4444;
+  color: #FFFFFF;
+  border: 1px solid #DC2626;
+}
+
+.mensajeInfo {
+  background: #3B82F6;
+  color: #FFFFFF;
+  border: 1px solid #2563EB;
+}
+
+.mensaje button {
+  background: transparent;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.mensaje button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+.metodosHeader {
+  background: #FFFFFF;
+  border-bottom: 2px solid #E2E8F0;
+  padding: 32px;
+  margin: 0;
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.headerText {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 32px;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.title ion-icon {
+  color: #D4AF37;
+  font-size: 36px;
+}
+
+.subtitle {
+  font-size: 16px;
+  color: #64748B;
+  margin: 0;
+}
+
+.headerStats {
+  display: flex;
+  gap: 24px;
+}
+
+.statCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #FFFFFF;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 2px solid #E2E8F0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.statNumber {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1E293B;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #64748B;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* ============================================================================
+   CONTROLES
+   ============================================================================ */
+
+.controlesContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.busquedaContainer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  position: relative;
+  width: 350px;
+}
+
+.inputGroup ion-icon {
+  position: absolute;
+  left: 16px;
+  color: #64748B;
+  font-size: 18px;
+  z-index: 1;
+}
+
+.busquedaInput {
+  width: 100%;
+  padding: 12px 16px 12px 48px;
+  border: 2px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background: #FFFFFF;
+  color: #1E293B;
+}
+
+.busquedaInput:focus {
+  outline: none;
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.accionesContainer {
+  display: flex;
+  gap: 12px;
+}
+
+.btnNuevo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  text-decoration: none;
+}
+
+.btnNuevo:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btnNuevo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================================================
+   GRID DE MÉTODOS
+   ============================================================================ */
+
+.metodosGrid {
+  padding: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.metodoCard {
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.metodoCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+  border-color: #D4AF37;
+}
+
+/* NUEVOS ESTILOS PARA MÉTODOS DESTACADOS */
+.metodoDestacado {
+  border: 2px solid #D4AF37;
+  background: linear-gradient(135deg, #FFFBEB, #FFFFFF);
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.15);
+  position: relative;
+}
+
+.metodoDestacado::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+}
+
+.metodoDestacado:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.25);
+  border-color: #B8860B;
+}
+
+.metodoHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.metodoIcon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.metodoInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.metodoTituloContainer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.metodoNombre {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+  margin: 0;
+  line-height: 1.3;
+  word-wrap: break-word;
+}
+
+.badgeDestacado {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #FFFFFF;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.badgeDestacado ion-icon {
+  font-size: 12px;
+}
+
+.metodoDescripcion {
+  font-size: 14px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.metodoStats {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.metodoDestacado .metodoStats {
+  background: rgba(212, 175, 55, 0.05);
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.statItem .statLabel {
+  font-size: 11px;
+  color: #64748B;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.statItem .statValue {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1E293B;
+}
+
+.metodoAcciones {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 24px;
+  background: #FFFFFF;
+}
+
+.metodoDestacado .metodoAcciones {
+  background: rgba(212, 175, 55, 0.02);
+}
+
+.btnEditar,
+.btnEliminar {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.btnEditar {
+  background: #3B82F6;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+}
+
+.btnEditar:hover:not(:disabled) {
+  background: #2563EB;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.btnEliminar {
+  background: #EF4444;
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.btnEliminar:hover:not(:disabled) {
+  background: #DC2626;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+.btnEditar:disabled,
+.btnEliminar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================================================
+   ESTADO VACÍO
+   ============================================================================ */
+
+.emptyState {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  text-align: center;
+  color: #64748B;
+  background: #FFFFFF;
+  border: 2px dashed #E2E8F0;
+  border-radius: 16px;
+  margin: 40px 0;
+}
+
+.emptyState ion-icon {
+  font-size: 72px;
+  margin-bottom: 24px;
+  opacity: 0.5;
+  color: #94A3B8;
+}
+
+.emptyState h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 12px;
+}
+
+.emptyState p {
+  font-size: 16px;
+  margin-bottom: 32px;
+  max-width: 500px;
+  line-height: 1.6;
+}
+
+.btnEmptyAction {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btnEmptyAction:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* ============================================================================
+   MODALES
+   ============================================================================ */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1001;
+  padding: 20px;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal {
+  background: #FFFFFF;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: scaleIn 0.3s ease;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 24px 0 24px;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 24px;
+}
+
+.modalHeader h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1E293B;
+  padding-bottom: 16px;
+}
+
+.modalHeader h3 ion-icon {
+  color: #D4AF37;
+  font-size: 24px;
+}
+
+.modalCloseBtn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #F1F5F9;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.modalCloseBtn:hover:not(:disabled) {
+  background: #EF4444;
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.modalCloseBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.modalBody {
+  padding: 0 24px 24px 24px;
+}
+
+.formGroup {
+  margin-bottom: 24px;
+}
+
+.formGroup label {
+  display: block;
+  font-weight: 600;
+  color: #374151;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background: #FFFFFF;
+  color: #1E293B;
+  resize: vertical;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #D4AF37;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.input:disabled,
+.textarea:disabled {
+  background: #F8FAFC;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.inputWithIcon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 16px;
+  color: #64748B;
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 1;
+}
+
+.inputWithIcon .input {
+  padding-left: 40px;
+}
+
+/* NUEVOS ESTILOS PARA CHECKBOX */
+.checkboxGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.checkbox {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #E2E8F0;
+  border-radius: 4px;
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  margin: 0;
+}
+
+.checkbox:checked {
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  border-color: #D4AF37;
+}
+
+.checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.checkbox:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #374151;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.checkboxLabel ion-icon {
+  color: #D4AF37;
+  font-size: 16px;
+}
+
+.helpText {
+  color: #64748B;
+  font-size: 12px;
+  font-style: italic;
+  margin: 0;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  border-radius: 0 0 16px 16px;
+}
+
+.btnCancelar,
+.btnGuardar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btnCancelar {
+  background: #F8FAFC;
+  color: #64748B;
+  border: 2px solid #E2E8F0;
+}
+
+.btnCancelar:hover:not(:disabled) {
+  background: #E2E8F0;
+  color: #374151;
+  transform: translateY(-1px);
+}
+
+.btnGuardar {
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  color: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btnGuardar:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btnCancelar:disabled,
+.btnGuardar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================================================
+   ESTADOS DE CARGA
+   ============================================================================ */
+
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #64748B;
+  background: #FFFFFF;
+  border-radius: 16px;
+  margin: 32px;
+}
+
+.loadingState .spinner {
+  margin-bottom: 16px;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #E2E8F0;
+  border-top: 3px solid #D4AF37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* ============================================================================
+   ANIMACIONES
+   ============================================================================ */
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1200px) {
+  .metodosGrid {
+    padding: 24px;
+  }
+  
+  .headerContent {
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+  }
+  
+  .headerStats {
+    align-self: stretch;
+    justify-content: space-around;
+  }
+
+  .controlesContainer {
+    padding: 20px 24px;
+  }
+}
+
+@media (max-width: 992px) {
+  .metodosHeader {
+    padding: 24px;
+  }
+  
+  .metodosGrid {
+    padding: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+  
+  .controlesContainer {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .busquedaContainer {
+    justify-content: stretch;
+  }
+
+  .inputGroup {
+    width: 100%;
+  }
+
+  .accionesContainer {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .metodosHeader {
+    padding: 20px;
+  }
+  
+  .title {
+    font-size: 24px;
+  }
+  
+  .title ion-icon {
+    font-size: 28px;
+  }
+  
+  .subtitle {
+    font-size: 14px;
+  }
+  
+  .headerStats {
+    gap: 16px;
+  }
+  
+  .statCard {
+    padding: 12px 16px;
+  }
+  
+  .statNumber {
+    font-size: 20px;
+  }
+  
+  .statLabel {
+    font-size: 11px;
+  }
+  
+  .metodosGrid {
+    padding: 16px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .controlesContainer {
+    padding: 16px 20px;
+  }
+  
+  .metodoCard {
+    border-radius: 12px;
+  }
+  
+  .metodoHeader {
+    padding: 20px;
+  }
+  
+  .metodoIcon {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+  
+  .metodoNombre {
+    font-size: 16px;
+  }
+  
+  .metodoDescripcion {
+    font-size: 13px;
+  }
+  
+  .metodoStats {
+    padding: 16px 20px;
+  }
+  
+  .metodoAcciones {
+    padding: 16px 20px;
+  }
+  
+  .btnEditar,
+  .btnEliminar {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  
+  .modalOverlay {
+    padding: 10px;
+  }
+  
+  .modal {
+    max-width: calc(100vw - 20px);
+  }
+  
+  .modalActions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .btnCancelar,
+  .btnGuardar {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .mensaje {
+    right: 10px;
+    left: 10px;
+    max-width: calc(100vw - 20px);
+  }
+
+  .metodoTituloContainer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .badgeDestacado {
+    align-self: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .metodosHeader {
+    padding: 16px;
+  }
+  
+  .title {
+    font-size: 20px;
+  }
+  
+  .title ion-icon {
+    font-size: 24px;
+  }
+  
+  .headerStats {
+    gap: 12px;
+  }
+  
+  .statCard {
+    padding: 10px 12px;
+  }
+  
+  .statNumber {
+    font-size: 18px;
+  }
+  
+  .statLabel {
+    font-size: 10px;
+  }
+  
+  .metodosGrid {
+    padding: 12px;
+    gap: 16px;
+  }
+  
+  .controlesContainer {
+    padding: 12px 16px;
+  }
+  
+  .busquedaInput {
+    font-size: 13px;
+  }
+  
+  .btnNuevo {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  .metodoHeader {
+    padding: 16px;
+  }
+  
+  .metodoIcon {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+  
+  .metodoNombre {
+    font-size: 15px;
+  }
+  
+  .metodoDescripcion {
+    font-size: 12px;
+  }
+  
+  .metodoStats {
+    padding: 12px 16px;
+  }
+  
+  .metodoAcciones {
+    padding: 12px 16px;
+  }
+  
+  .emptyState {
+    padding: 60px 20px;
+  }
+  
+  .emptyState ion-icon {
+    font-size: 56px;
+  }
+  
+  .emptyState h3 {
+    font-size: 20px;
+  }
+  
+  .emptyState p {
+    font-size: 14px;
+  }
+  
+  .modalHeader {
+    padding: 20px 20px 0 20px;
+  }
+  
+  .modalBody {
+    padding: 0 20px 20px 20px;
+  }
+  
+  .modalActions {
+    padding: 16px 20px;
+  }
+}
+
+/* ============================================================================
+   MODO DE ALTO CONTRASTE
+   ============================================================================ */
+
+@media (prefers-contrast: high) {
+  .metodosHeader,
+  .controlesContainer,
+  .metodoCard,
+  .modal {
+    border: 2px solid #000000;
+  }
+  
+  .btnNuevo,
+  .btnGuardar,
+  .btnEmptyAction {
+    border: 2px solid #000000;
+  }
+  
+  .btnEditar {
+    border: 2px solid #000000;
+  }
+  
+  .btnEliminar {
+    border: 2px solid #000000;
+  }
+}
+
+/* ============================================================================
+   MODO DE MOVIMIENTO REDUCIDO
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .btnNuevo,
+  .btnGuardar,
+  .btnCancelar,
+  .btnEmptyAction,
+  .btnEditar,
+  .btnEliminar,
+  .modalCloseBtn,
+  .metodoCard,
+  .spinner,
+  .modalOverlay,
+  .modal,
+  .mensaje {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   ESTILOS PARA IMPRESIÓN
+   ============================================================================ */
+
+@media print {
+  .metodosContainer {
+    background: #FFFFFF;
+    padding: 0;
+  }
+  
+  .metodosHeader {
+    background: #FFFFFF;
+    border: 1px solid #000000;
+    box-shadow: none;
+  }
+  
+  .controlesContainer,
+  .modalOverlay,
+  .mensaje,
+  .metodoAcciones,
+  .modalActions {
+    display: none !important;
+  }
+  
+  .metodosGrid {
+    display: block;
+    border: 1px solid #000000;
+    box-shadow: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  
+  .metodoCard {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000000;
+    margin-bottom: 16px;
+  }
+}
+
+/* ============================================================================
+   TOOLTIPS PARA ACCIONES
+   ============================================================================ */
+
+.btnEditar,
+.btnEliminar {
+  position: relative;
+}
+
+.btnEditar::after,
+.btnEliminar::after {
+  content: attr(title);
+  position: absolute;
+  top: -35px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1E293B;
+  color: #FFFFFF;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.btnEditar:hover::after,
+.btnEliminar:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================================
+   SCROLLBAR PERSONALIZADA
+   ============================================================================ */
+
+.modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal::-webkit-scrollbar-track {
+  background: #E2E8F0;
+}
+
+.modal::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 3px;
+}
+
+.modal::-webkit-scrollbar-thumb:hover {
+  background: #B8860B;
+}
+
+/* ============================================================================
+   FOCUS PARA ACCESIBILIDAD
+   ============================================================================ */
+
+.btnNuevo:focus-visible,
+.btnGuardar:focus-visible,
+.btnCancelar:focus-visible,
+.btnEmptyAction:focus-visible,
+.btnEditar:focus-visible,
+.btnEliminar:focus-visible,
+.modalCloseBtn:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+.input:focus-visible,
+.textarea:focus-visible,
+.checkbox:focus-visible {
+  outline: none;
+}
+
+/* Final del archivo CSS */

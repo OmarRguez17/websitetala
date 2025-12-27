@@ -1,0 +1,770 @@
+/* Main Content */
+.mainContent {
+  min-height: 100vh;
+  padding-top: 140px;
+  font-family: 'Poppins', sans-serif;
+  background: #ffffff;
+  width: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Hero Section */
+.heroSection {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  margin-top: -140px;
+  padding-top: 140px;
+}
+
+/* Sections */
+.section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+  box-sizing: border-box;
+  contain: layout style paint;
+}
+
+.section:nth-child(even) {
+  background: #f8f9fa;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  color: #5A3317;
+  text-align: center;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.section p {
+  text-align: center;
+  font-size: 1.1rem;
+  color: #6B4423;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Navegación Superior */
+.topNavigation {
+  position: fixed;
+  top: 90px;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+  height: 50px;
+}
+
+.navContainer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  height: 100%;
+  align-items: center;
+}
+
+.navButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 2px solid #B8860B;
+  padding: 8px 16px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #B8860B;
+  font-weight: 500;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.navButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(184, 134, 11, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.navButton:hover::before {
+  left: 100%;
+}
+
+.navButton:hover {
+  background: #B8860B;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
+}
+
+.navButton.active {
+  background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+  color: #ffffff;
+  border-color: #DAA520;
+  box-shadow: 0 4px 15px rgba(184, 134, 11, 0.4);
+  transform: translateY(-1px);
+}
+
+.navButton.active::before {
+  display: none;
+}
+
+.navButton ion-icon {
+  font-size: 1.1rem;
+}
+
+/* Sidebar Derecho */
+.rightSidebar {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.arrowButton {
+  width: 50px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #B8860B;
+  border-radius: 50%;
+  color: #B8860B;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.arrowButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(184, 134, 11, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.arrowButton:hover::before {
+  left: 100%;
+}
+
+.arrowButton:hover {
+  background: linear-gradient(135deg, #B8860B, #DAA520);
+  color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(184, 134, 11, 0.3);
+  border-color: #DAA520;
+}
+
+.arrowButton:active {
+  transform: scale(1.02);
+  transition: all 0.15s ease;
+}
+
+.arrowButton ion-icon {
+  font-size: 1.3rem;
+  font-weight: bold;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.arrowButton:hover ion-icon {
+  transform: translateY(-1px);
+}
+
+.sideButton {
+  width: 55px;
+  height: 55px;
+  background: linear-gradient(135deg, #B8860B, #DAA520);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(184, 134, 11, 0.3);
+  border: 3px solid #ffffff;
+  position: relative;
+  overflow: visible;
+}
+
+.sideButton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(184, 134, 11, 0.3);
+}
+
+.sideButton:active {
+  transform: scale(0.98);
+}
+
+.sideButton ion-icon {
+  font-size: 1.4rem;
+  z-index: 1;
+}
+
+/* ✅ CONTADOR PRINCIPAL */
+.contador {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: white;
+  border-radius: 50%;
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  z-index: 10;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  animation: contadorPulse 3s ease-in-out infinite;
+  transform: scale(1);
+  transition: transform 0.2s ease;
+  user-select: none;
+  pointer-events: none;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -webkit-box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  -moz-box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  -webkit-animation: contadorPulse 3s ease-in-out infinite;
+  -moz-animation: contadorPulse 3s ease-in-out infinite;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  cursor: inherit;
+  will-change: transform;
+}
+
+/* ✅ ANIMACIÓN SUAVE */
+@keyframes contadorPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 3px 12px rgba(220, 38, 38, 0.6);
+  }
+}
+
+/* ✅ CONTADOR NÚMEROS GRANDES */
+.contador.large {
+  min-width: 24px;
+  height: 22px;
+  font-size: 10px;
+  top: -7px;
+  right: -8px;
+  border-radius: 11px;
+}
+
+.contador.extraLarge {
+  min-width: 28px;
+  height: 20px;
+  border-radius: 10px;
+  font-size: 9px;
+  top: -6px;
+  right: -10px;
+  font-weight: 800;
+}
+
+/* ✅ HOVER EFFECTS */
+.sideButton:hover .contador {
+  animation-play-state: paused;
+  transform: scale(1.05);
+}
+
+.sideButton:active .contador {
+  transform: scale(1);
+}
+
+/* ✅ FALLBACK PARA NAVEGADORES SIN GRADIENTES */
+@supports not (background: linear-gradient(135deg, #dc2626, #ef4444)) {
+  .contador {
+    background: #dc2626;
+  }
+}
+
+/* ✅ EVITAR INTERFERENCIAS */
+.sideButton * {
+  pointer-events: none;
+}
+
+.sideButton {
+  pointer-events: auto;
+}
+
+/* Back to Top */
+.backToTop {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #B8860B, #DAA520);
+  border: none;
+  border-radius: 50%;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  box-shadow: 0 4px 15px rgba(184, 134, 11, 0.3);
+  z-index: 975;
+}
+
+.backToTop.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.backToTop:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(184, 134, 11, 0.3);
+}
+
+.backToTop ion-icon {
+  font-size: 1.2rem;
+}
+
+/* Contenedores de secciones - 100% width */
+.heroContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sectionContainer {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  will-change: transform;
+}
+
+/* FORZAR 100% EN TODOS LOS COMPONENTES INTERNOS */
+.sectionContainer > * {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.heroContainer > * {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Animaciones */
+.animateItem {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.animateItem.animated {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Media Queries */
+@media (max-width: 1024px) {
+  .mainContent {
+    padding-top: 130px;
+  }
+  
+  .heroSection {
+    margin-top: -130px;
+    padding-top: 130px;
+  }
+  
+  .topNavigation {
+    height: 45px;
+  }
+  
+  .navButton span {
+    display: none;
+  }
+  
+  .navButton {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .navContainer {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mainContent {
+    padding-top: 120px;
+  }
+  
+  .heroSection {
+    margin-top: -120px;
+    padding-top: 120px;
+    min-height: 100vh;
+  }
+  
+  .section {
+    min-height: 100vh;
+  }
+  
+  .section h2 {
+    font-size: 2rem;
+  }
+  
+  .topNavigation {
+    top: 80px;
+    height: 40px;
+  }
+  
+  .navContainer {
+    gap: 10px;
+    padding: 0 15px;
+  }
+  
+  .navButton {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+  
+  .rightSidebar {
+    right: 15px;
+    gap: 10px;
+  }
+  
+  .arrowButton {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .arrowButton ion-icon {
+    font-size: 1.2rem;
+  }
+  
+  .sideButton {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .sideButton ion-icon {
+    font-size: 1.3rem;
+  }
+  
+  .backToTop {
+    width: 45px;
+    height: 45px;
+    bottom: 15px;
+    right: 15px;
+  }
+
+  /* ✅ CONTADOR RESPONSIVE TABLET */
+  .contador {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+    top: -5px;
+    right: -5px;
+  }
+
+  .contador.large {
+    min-width: 22px;
+    height: 20px;
+    font-size: 9px;
+    top: -6px;
+    right: -7px;
+  }
+
+  .contador.extraLarge {
+    min-width: 26px;
+    height: 18px;
+    font-size: 8px;
+    top: -5px;
+    right: -9px;
+  }
+}
+
+@media (max-width: 480px) {
+  .mainContent {
+    padding-top: 110px;
+  }
+  
+  .heroSection {
+    margin-top: -110px;
+    padding-top: 110px;
+  }
+  
+  .section {
+    min-height: 100vh;
+  }
+  
+  .section h2 {
+    font-size: 1.6rem;
+  }
+  
+  .topNavigation {
+    top: 70px;
+    height: 40px;
+  }
+  
+  .navContainer {
+    gap: 5px;
+    padding: 0 10px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .navContainer::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .navButton {
+    padding: 5px 8px;
+    font-size: 0.7rem;
+    border-width: 1px;
+    flex-shrink: 0;
+  }
+  
+  .navButton span {
+    display: none;
+  }
+  
+  .rightSidebar {
+    right: 10px;
+    gap: 8px;
+  }
+  
+  .arrowButton {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .arrowButton ion-icon {
+    font-size: 1.1rem;
+  }
+  
+  .sideButton {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .sideButton ion-icon {
+    font-size: 1.2rem;
+  }
+  
+  .backToTop {
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+  }
+  
+  .backToTop ion-icon {
+    font-size: 1.1rem;
+  }
+
+  /* ✅ CONTADOR RESPONSIVE MÓVIL */
+  .contador {
+    min-width: 16px;
+    height: 16px;
+    font-size: 9px;
+    top: -4px;
+    right: -4px;
+    border-width: 1px;
+  }
+
+  .contador.large {
+    min-width: 20px;
+    height: 18px;
+    font-size: 8px;
+    top: -5px;
+    right: -6px;
+  }
+
+  .contador.extraLarge {
+    min-width: 24px;
+    height: 16px;
+    font-size: 7px;
+    top: -4px;
+    right: -8px;
+  }
+}
+
+/* Landscape móvil */
+@media (max-width: 768px) and (orientation: landscape) {
+  .section {
+    min-height: 100vh;
+  }
+  
+  .heroSection {
+    min-height: 100vh;
+  }
+}
+
+/* Dark mode compatibility */
+@media (prefers-color-scheme: dark) {
+  .mainContent {
+    background: #ffffff;
+  }
+  
+  .section:nth-child(even) {
+    background: #f8f9fa;
+  }
+  
+  .section h2 {
+    color: #5A3317;
+  }
+  
+  .section p {
+    color: #6B4423;
+  }
+}
+
+/* Hover effects para dispositivos con cursor */
+@media (hover: hover) {
+  .navButton:hover,
+  .arrowButton:hover,
+  .sideButton:hover,
+  .backToTop:hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+/* Mejoras para accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .animateItem,
+  .navButton,
+  .arrowButton,
+  .sideButton,
+  .backToTop {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .arrowButton::before {
+    animation: none !important;
+  }
+
+  /* ✅ DESHABILITAR ANIMACIÓN DEL CONTADOR */
+  .contador {
+    animation: none !important;
+  }
+}
+
+/* Mejoras para dispositivos táctiles */
+@media (pointer: coarse) {
+  .arrowButton,
+  .sideButton,
+  .navButton {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* ✅ CONTADOR MÁS GRANDE EN TÁCTIL */
+  .contador {
+    min-width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+}
+
+/* Soporte para pantallas grandes */
+@media (min-width: 1400px) {
+  .rightSidebar {
+    right: 30px;
+  }
+  
+  .navContainer {
+    gap: 25px;
+  }
+  
+  .navButton {
+    padding: 10px 20px;
+    font-size: 1rem;
+  }
+
+  .sideButton {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .sideButton ion-icon {
+    font-size: 1.5rem;
+  }
+
+  /* ✅ CONTADOR PANTALLAS GRANDES */
+  .contador {
+    min-width: 22px;
+    height: 22px;
+    font-size: 12px;
+    top: -7px;
+    right: -7px;
+  }
+
+  .contador.large {
+    min-width: 26px;
+    height: 24px;
+    top: -8px;
+    right: -9px;
+  }
+
+  .contador.extraLarge {
+    min-width: 30px;
+    height: 22px;
+    top: -7px;
+    right: -11px;
+  }
+}
+
+/* Finalización del archivo CSS */

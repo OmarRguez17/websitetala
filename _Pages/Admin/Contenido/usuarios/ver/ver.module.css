@@ -1,0 +1,2017 @@
+/* ============================================================================
+   VER USUARIO - DISEÑO MODERNO TALABARTERÍA RODRÍGUEZ - FONDO BLANCO
+   ============================================================================ */
+
+/* Container principal */
+.verUsuarioContainer {
+  min-height: 100vh;
+  padding: 0;
+  max-width: 100%;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  color: #1E293B;
+  background: #FFFFFF;
+}
+
+/* ============================================================================
+   HEADER DEL USUARIO
+   ============================================================================ */
+
+.usuarioHeader {
+  background: #FFFFFF;
+  color: #1E293B;
+  padding: 32px;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.usuarioHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+}
+
+.headerContent {
+  position: relative;
+  z-index: 2;
+}
+
+.backSection {
+  margin-bottom: 24px;
+}
+
+.backButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #FFFFFF;
+  border: 2px solid #E2E8F0;
+  border-radius: 8px;
+  color: #64748B;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.backButton:hover {
+  background: #E2E8F0;
+  color: #1E293B;
+  transform: translateY(-1px);
+}
+
+.userMainInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.avatarSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.avatarContainer {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 28px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.avatarInitials {
+  text-transform: uppercase;
+}
+
+.userBasicInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.userName {
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0;
+  color: #1E293B;
+}
+
+.userEmail {
+  font-size: 16px;
+  color: #64748B;
+  margin: 0;
+}
+
+.userBadges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.estadoBadge,
+.tipoBadge,
+.verificadoBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.verificadoBadge {
+  background: linear-gradient(135deg, #10B981, #059669);
+}
+
+.userActions {
+  display: flex;
+  gap: 12px;
+}
+
+.editButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #D4AF37, #B8860B);
+  border: none;
+  border-radius: 10px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.editButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* ============================================================================
+   ESTADÍSTICAS
+   ============================================================================ */
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 24px;
+}
+
+.statCard {
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #E2E8F0;
+  transition: all 0.3s ease;
+}
+
+.statCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.statIcon {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.statIcon ion-icon {
+  font-size: 28px;
+}
+
+.statContent h3 {
+  font-size: 28px;
+  font-weight: 800;
+  color: #1E293B;
+  margin: 0 0 4px 0;
+  line-height: 1;
+}
+
+.statContent p {
+  font-size: 14px;
+  color: #64748B;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* ============================================================================
+   TABS
+   ============================================================================ */
+
+.tabsContainer {
+  background: #FFFFFF;
+  border-radius: 12px 12px 0 0;
+  margin: 24px;
+  margin-bottom: 0;
+  border: 1px solid #E2E8F0;
+  border-bottom: none;
+}
+
+.tabsNav {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabsNav::-webkit-scrollbar {
+  display: none;
+}
+
+.tabButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 24px;
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tabButton:hover {
+  color: #D4AF37;
+  background: #FFFFFF;
+}
+
+.tabActive {
+  color: #D4AF37;
+  border-bottom-color: #D4AF37;
+  background: #FFFFFF;
+}
+
+.tabContent {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  margin: 0 24px 24px 24px;
+  min-height: 400px;
+}
+
+/* ============================================================================
+   TAB GENERAL
+   ============================================================================ */
+
+.generalTab {
+  padding: 24px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.infoCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.infoCard h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1E293B;
+  margin: 0 0 16px 0;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.infoCard h3 ion-icon {
+  color: #D4AF37;
+  font-size: 18px;
+}
+
+.infoList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.infoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.infoItem:last-child {
+  border-bottom: none;
+}
+
+.infoItem label {
+  font-weight: 600;
+  color: #64748B;
+  font-size: 14px;
+}
+
+.infoItem span {
+  font-weight: 500;
+  color: #1E293B;
+  font-size: 14px;
+  text-align: right;
+}
+
+.textSuccess {
+  color: #10B981;
+  font-weight: 600;
+}
+
+.textWarning {
+  color: #F59E0B;
+  font-weight: 600;
+}
+
+.textDanger {
+  color: #EF4444;
+  font-weight: 600;
+}
+
+/* Direcciones */
+.direccionesSection {
+  margin-top: 32px;
+}
+
+.direccionesSection h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 16px;
+}
+
+.direccionesSection h3 ion-icon {
+  color: #D4AF37;
+  font-size: 20px;
+}
+
+.direccionesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.direccionCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px;
+  position: relative;
+}
+
+.principalBadge {
+  position: absolute;
+  top: -8px;
+  right: 12px;
+  background: #D4AF37;
+  color: #FFFFFF;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.direccionCard p {
+  margin: 0;
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Carrito */
+.carritoSection {
+  margin-top: 32px;
+}
+
+.carritoSection h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 16px;
+}
+
+.carritoSection h3 ion-icon {
+  color: #D4AF37;
+  font-size: 20px;
+}
+
+.carritoItems {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.carritoItem {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 16px;
+  padding: 16px;
+  border-bottom: 1px solid #E2E8F0;
+  align-items: center;
+}
+
+.carritoItem:last-child {
+  border-bottom: none;
+}
+
+.itemInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemNombre {
+  font-weight: 600;
+  color: #1E293B;
+  font-size: 14px;
+}
+
+.itemPrecio {
+  color: #64748B;
+  font-size: 13px;
+}
+
+.itemCantidad {
+  font-size: 13px;
+  color: #64748B;
+}
+
+.itemSubtotal {
+  font-weight: 700;
+  color: #1E293B;
+  font-size: 16px;
+}
+
+.carritoTotal {
+  padding: 16px;
+  background: #E2E8F0;
+  text-align: right;
+  font-size: 16px;
+}
+
+/* ============================================================================
+   TAB PEDIDOS
+   ============================================================================ */
+
+.pedidosTab {
+  padding: 24px;
+}
+
+.pedidosStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pedidoStat {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.statNumber {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+
+.statLabel {
+  font-size: 12px;
+  color: #64748B;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.pedidosList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pedidoCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.pedidoCard:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-1px);
+}
+
+.pedidoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #FFFFFF;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.pedidoId {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #1E293B;
+  font-size: 16px;
+}
+
+.pedidoId ion-icon {
+  color: #D4AF37;
+}
+
+.pedidoFecha {
+  font-size: 14px;
+  color: #64748B;
+}
+
+.pedidoBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+}
+
+.pedidoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pedidoMonto {
+  font-size: 20px;
+  font-weight: 800;
+  color: #10B981;
+}
+
+.pedidoItems {
+  font-size: 14px;
+  color: #64748B;
+}
+
+.pedidoEstados {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.estadoPedidoBadge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.estadoPago {
+  font-size: 12px;
+  color: #64748B;
+  text-transform: capitalize;
+}
+
+.pedidoMeta {
+  display: flex;
+  gap: 16px;
+  padding: 12px 20px;
+  background: #FFFFFF;
+  border-top: 1px solid #E2E8F0;
+  font-size: 13px;
+  color: #64748B;
+}
+
+/* ============================================================================
+   TAB RESEÑAS
+   ============================================================================ */
+
+.resenasTab {
+  padding: 24px;
+}
+
+.resenasList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resenaCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.resenaCard:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.resenaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.resenaProducto {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.productoNombre {
+  font-weight: 600;
+  color: #1E293B;
+  font-size: 16px;
+}
+
+.productoPrecio {
+  color: #10B981;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.resenaCalificacion {
+  display: flex;
+  gap: 2px;
+}
+
+.starFilled {
+  color: #F59E0B;
+  font-size: 16px;
+}
+
+.starEmpty {
+  color: #E2E8F0;
+  font-size: 16px;
+}
+
+.resenaTitulo {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1E293B;
+  margin: 0 0 8px 0;
+}
+
+.resenaComentario {
+  color: #374151;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.resenaMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #64748B;
+  flex-wrap: wrap;
+}
+
+.resenaFecha {
+  font-weight: 500;
+}
+
+.compraVerificada {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #10B981;
+  font-weight: 600;
+}
+
+.compraVerificada ion-icon {
+  font-size: 14px;
+}
+
+.resenaEstado {
+  color: #8B5CF6;
+  font-weight: 600;
+}
+
+.votosUtiles {
+  color: #64748B;
+}
+
+/* ============================================================================
+   TAB HISTORIAL
+   ============================================================================ */
+
+.historialTab {
+  padding: 24px;
+}
+
+.historialList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.historialItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.historialItem:hover {
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.historialIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.historialIcon ion-icon {
+  font-size: 18px;
+}
+
+.historialContent {
+  flex: 1;
+}
+
+.historialTipo {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.historialDescripcion {
+  font-size: 14px;
+  color: #1E293B;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.historialFecha {
+  font-size: 12px;
+  color: #64748B;
+}
+
+.historialValor {
+  font-size: 16px;
+  font-weight: 700;
+  color: #10B981;
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   TAB SEGURIDAD
+   ============================================================================ */
+
+.seguridadTab {
+  padding: 24px;
+}
+
+.seguridadSection {
+  margin-bottom: 32px;
+}
+
+.seguridadSection h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 16px;
+}
+
+.seguridadSection h3 ion-icon {
+  color: #D4AF37;
+  font-size: 20px;
+}
+
+.verificacionInfo {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.verificacionItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.verificacionItem:last-child {
+  border-bottom: none;
+}
+
+.verificacionItem label {
+  font-weight: 600;
+  color: #64748B;
+  font-size: 14px;
+}
+
+.verificacionItem span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.tokensList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tokenItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.tokenItem:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tokenInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tokenId {
+  font-weight: 600;
+  color: #1E293B;
+  font-size: 14px;
+}
+
+.tokenValue {
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 12px;
+  color: #64748B;
+  background: #E2E8F0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.tokenFechas {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: #64748B;
+}
+
+.tokenEstado {
+  display: flex;
+  align-items: center;
+}
+
+.tokenEstadoBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.tokenUsado {
+  background: #10B981;
+  color: #FFFFFF;
+}
+
+.tokenExpirado {
+  background: #EF4444;
+  color: #FFFFFF;
+}
+
+.tokenActivo {
+  background: #3B82F6;
+  color: #FFFFFF;
+}
+
+.emptyTokens {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 40px;
+  color: #64748B;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+
+.emptyTokens ion-icon {
+  font-size: 48px;
+  opacity: 0.5;
+}
+
+/* Notificaciones */
+.notificacionesList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notificacionItem {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.notificacionNoLeida {
+  border-left: 4px solid #D4AF37;
+  background: #FFFBEB;
+}
+
+.notificacionItem:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.notificacionTipo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  width: 60px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748B;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.notificacionTipo ion-icon {
+  font-size: 20px;
+  color: #D4AF37;
+}
+
+.notificacionContent {
+  flex: 1;
+}
+
+.notificacionContent h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1E293B;
+  margin: 0 0 4px 0;
+}
+
+.notificacionContent p {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.5;
+  margin: 0 0 8px 0;
+}
+
+.notificacionMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 11px;
+  color: #64748B;
+}
+
+.notificacionEstado {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.notificacionLeida,
+.notificacionPendiente {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.notificacionLeida {
+  color: #10B981;
+}
+
+.notificacionPendiente {
+  color: #F59E0B;
+}
+
+/* ============================================================================
+   ESTADOS DE CARGA Y VACÍO
+   ============================================================================ */
+
+.loadingState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #64748B;
+  background: #FFFFFF;
+}
+
+.loadingState .spinner {
+  margin-bottom: 16px;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #E2E8F0;
+  border-top: 4px solid #D4AF37;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.errorState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  color: #64748B;
+  text-align: center;
+  padding: 40px;
+  background: #FFFFFF;
+}
+
+.errorState ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  color: #EF4444;
+}
+
+.errorState h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.errorState p {
+  margin-bottom: 24px;
+  max-width: 400px;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+  text-align: center;
+  color: #64748B;
+  background: #FFFFFF;
+}
+
+.emptyState ion-icon {
+  font-size: 64px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.emptyState h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1E293B;
+  margin-bottom: 8px;
+}
+
+.emptyState p {
+  margin-bottom: 0;
+  max-width: 400px;
+}
+
+/* ============================================================================
+   ANIMACIONES
+   ============================================================================ */
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.statCard {
+  animation: slideInUp 0.5s ease;
+}
+
+.statCard:nth-child(1) { animation-delay: 0.1s; }
+.statCard:nth-child(2) { animation-delay: 0.2s; }
+.statCard:nth-child(3) { animation-delay: 0.3s; }
+.statCard:nth-child(4) { animation-delay: 0.4s; }
+
+.infoCard {
+  animation: slideInUp 0.5s ease;
+}
+
+.infoCard:nth-child(1) { animation-delay: 0.1s; }
+.infoCard:nth-child(2) { animation-delay: 0.2s; }
+.infoCard:nth-child(3) { animation-delay: 0.3s; }
+.infoCard:nth-child(4) { animation-delay: 0.4s; }
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1200px) {
+  .infoGrid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 992px) {
+  .verUsuarioContainer {
+    padding: 0;
+  }
+  
+  .statsGrid {
+    margin: 16px;
+  }
+  
+  .tabsContainer {
+    margin: 16px;
+    margin-bottom: 0;
+  }
+  
+  .tabContent {
+    margin: 0 16px 16px 16px;
+  }
+  
+  .userMainInfo {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .userActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .tabsNav {
+    flex-direction: column;
+  }
+  
+  .tabButton {
+    justify-content: flex-start;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+  }
+  
+  .tabActive {
+    border-bottom: none;
+    border-left-color: #D4AF37;
+  }
+}
+
+@media (max-width: 768px) {
+  .usuarioHeader {
+    padding: 20px;
+  }
+  
+  .userName {
+    font-size: 24px;
+  }
+  
+  .avatarContainer {
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+  }
+  
+  .avatarSection {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+  
+  .userBadges {
+    justify-content: center;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+  
+  .statCard {
+    padding: 16px;
+  }
+  
+  .statIcon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .statIcon ion-icon {
+    font-size: 24px;
+  }
+  
+  .statContent h3 {
+    font-size: 22px;
+  }
+  
+  .infoGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .direccionesGrid {
+    grid-template-columns: 1fr;
+  }
+  
+  .pedidosStats {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  }
+  
+  .pedidoHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .pedidoBody {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .pedidoEstados {
+    align-items: flex-start;
+  }
+  
+  .pedidoMeta {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .carritoItem {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  
+  .carritoTotal {
+    text-align: left;
+  }
+  
+  .resenaHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .resenaMeta {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .historialItem {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .historialIcon {
+    align-self: flex-start;
+  }
+  
+  .tokenItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .tokenFechas {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .notificacionItem {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .notificacionTipo {
+    flex-direction: row;
+    width: auto;
+  }
+  
+  .notificacionMeta {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .usuarioHeader {
+    padding: 16px;
+  }
+  
+  .userName {
+    font-size: 20px;
+  }
+  
+  .userEmail {
+    font-size: 14px;
+  }
+  
+  .statsGrid {
+    margin: 12px;
+    grid-template-columns: 1fr;
+  }
+  
+  .tabsContainer {
+    margin: 12px;
+    margin-bottom: 0;
+  }
+  
+  .tabContent {
+    margin: 0 12px 12px 12px;
+  }
+  
+  .generalTab,
+  .pedidosTab,
+  .resenasTab,
+  .historialTab,
+  .seguridadTab {
+    padding: 16px;
+  }
+  
+  .infoCard {
+    padding: 16px;
+  }
+  
+  .infoItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  
+  .infoItem span {
+    text-align: left;
+  }
+  
+  .backButton {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+  
+  .editButton {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  
+  .userBadges {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+/* ============================================================================
+   MODO OSCURO (DESHABILITADO PARA FONDO BLANCO)
+   ============================================================================ */
+
+/* Comentado para mantener fondo blanco siempre
+@media (prefers-color-scheme: dark) {
+  .verUsuarioContainer {
+    background: #FFFFFF;
+    color: #1E293B;
+  }
+}
+*/
+
+/* ============================================================================
+   MODO DE ALTO CONTRASTE
+   ============================================================================ */
+
+@media (prefers-contrast: high) {
+  .usuarioHeader {
+    background: #FFFFFF;
+    border: 2px solid #000000;
+  }
+  
+  .statCard,
+  .infoCard,
+  .tabsContainer,
+  .tabContent {
+    border: 2px solid #000000;
+  }
+  
+  .backButton,
+  .editButton {
+    border: 2px solid #000000;
+  }
+  
+  .estadoBadge,
+  .tipoBadge,
+  .verificadoBadge {
+    border: 1px solid #000000;
+  }
+}
+
+/* ============================================================================
+   MODO DE MOVIMIENTO REDUCIDO
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .backButton,
+  .editButton,
+  .statCard,
+  .infoCard,
+  .tabButton,
+  .pedidoCard,
+  .resenaCard,
+  .historialItem,
+  .tokenItem,
+  .notificacionItem,
+  .spinner {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   ESTILOS PARA IMPRESIÓN
+   ============================================================================ */
+
+@media print {
+  .verUsuarioContainer {
+    background: #FFFFFF;
+    padding: 0;
+  }
+  
+  .usuarioHeader {
+    background: #FFFFFF;
+    color: #000000;
+    border: 1px solid #000000;
+    box-shadow: none;
+  }
+  
+  .userActions,
+  .tabsNav {
+    display: none !important;
+  }
+  
+  .tabContent {
+    border: 1px solid #000000;
+    box-shadow: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  
+  .statCard,
+  .infoCard {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000000;
+  }
+  
+  .estadoBadge,
+  .tipoBadge,
+  .verificadoBadge {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    border: 1px solid #000000 !important;
+  }
+  
+  .pedidoCard,
+  .resenaCard,
+  .historialItem,
+  .tokenItem,
+  .notificacionItem {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #000000;
+  }
+}
+
+/* ============================================================================
+   CLASES UTILITARIAS
+   ============================================================================ */
+
+.textCenter {
+  text-align: center;
+}
+
+.textRight {
+  text-align: right;
+}
+
+.fontBold {
+  font-weight: 700;
+}
+
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+.flex {
+  display: flex;
+}
+
+.flexColumn {
+  flex-direction: column;
+}
+
+.alignCenter {
+  align-items: center;
+}
+
+.justifyCenter {
+  justify-content: center;
+}
+
+.gap8 {
+  gap: 8px;
+}
+
+.gap16 {
+  gap: 16px;
+}
+
+.gap24 {
+  gap: 24px;
+}
+
+.marginBottom16 {
+  margin-bottom: 16px;
+}
+
+.marginBottom24 {
+  margin-bottom: 24px;
+}
+
+.padding16 {
+  padding: 16px;
+}
+
+.padding24 {
+  padding: 24px;
+}
+
+/* ============================================================================
+   SCROLLBAR PERSONALIZADA
+   ============================================================================ */
+
+.tabContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tabContent::-webkit-scrollbar-track {
+  background: #E2E8F0;
+}
+
+.tabContent::-webkit-scrollbar-thumb {
+  background: #D4AF37;
+  border-radius: 3px;
+}
+
+.tabContent::-webkit-scrollbar-thumb:hover {
+  background: #B8860B;
+}
+
+/* ============================================================================
+   FOCUS PARA ACCESIBILIDAD
+   ============================================================================ */
+
+.backButton:focus-visible,
+.editButton:focus-visible,
+.tabButton:focus-visible {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   MEJORAS FINALES
+   ============================================================================ */
+
+.statCard:last-child {
+  margin-bottom: 0;
+}
+
+.infoItem:last-child {
+  border-bottom: none;
+}
+
+.userName {
+  text-shadow: none;
+}
+
+.editButton:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.backButton:active {
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   TOOLTIPS (PARA FUTURO)
+   ============================================================================ */
+
+.tooltip {
+  position: relative;
+}
+
+.tooltip::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1E293B;
+  color: #FFFFFF;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.tooltip:hover::after {
+  opacity: 1;
+}
+
+/* ============================================================================
+   BADGES ESPECIALES
+   ============================================================================ */
+
+.badgeNuevo {
+  position: relative;
+}
+
+.badgeNuevo::before {
+  content: 'NUEVO';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #EF4444;
+  color: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.badgeImportante {
+  border-left: 4px solid #EF4444;
+}
+
+.badgeDestacado {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+  border: 1px solid #F59E0B;
+}
+
+/* ============================================================================
+   EFECTOS ESPECIALES
+   ============================================================================ */
+
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.neonGlow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.pulseAnimation {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ============================================================================
+   ESTILOS ESPECÍFICOS PARA FONDO BLANCO
+   ============================================================================ */
+
+.whiteContainer {
+  background: #FFFFFF !important;
+}
+
+.whiteBg {
+  background: #FFFFFF !important;
+}
+
+.lightBorder {
+  border-color: #E2E8F0 !important;
+}
+
+.softShadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ============================================================================
+   ESTADOS HOVER MEJORADOS PARA FONDO BLANCO
+   ============================================================================ */
+
+.statCard:hover {
+  background: #FFFFFF;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.infoCard:hover {
+  background: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.pedidoCard:hover {
+  background: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.resenaCard:hover {
+  background: #FFFFFF;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.direccionCard:hover {
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tokenItem:hover {
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.notificacionItem:hover {
+  background: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================================================
+   BOTONES CON MEJOR CONTRASTE PARA FONDO BLANCO
+   ============================================================================ */
+
+.tabButton:hover {
+  background: #F8FAFC;
+}
+
+.tabActive {
+  background: #F8FAFC;
+}
+
+/* ============================================================================
+   MEJORAS ESPECÍFICAS PARA LEGIBILIDAD
+   ============================================================================ */
+
+.itemInfo {
+  padding: 4px 0;
+}
+
+.historialContent {
+  padding: 4px 0;
+}
+
+.notificacionContent {
+  padding: 4px 0;
+}
+
+/* ============================================================================
+   BORDES SUTILES PARA MEJOR DEFINICIÓN
+   ============================================================================ */
+
+.usuarioHeader {
+  border-bottom: 2px solid #E2E8F0;
+}
+
+.tabsContainer {
+  border: 1px solid #E2E8F0;
+}
+
+.tabContent {
+  border: 1px solid #E2E8F0;
+}
+
+.statCard {
+  border: 1px solid #E2E8F0;
+}
+
+.infoCard {
+  border: 1px solid #E2E8F0;
+}
+
+.pedidoCard {
+  border: 1px solid #E2E8F0;
+}
+
+.resenaCard {
+  border: 1px solid #E2E8F0;
+}
+
+.direccionCard {
+  border: 1px solid #E2E8F0;
+}
+
+.carritoItems {
+  border: 1px solid #E2E8F0;
+}
+
+.historialItem {
+  border: 1px solid #E2E8F0;
+}
+
+.tokenItem {
+  border: 1px solid #E2E8F0;
+}
+
+.notificacionItem {
+  border: 1px solid #E2E8F0;
+}
+
+.verificacionInfo {
+  border: 1px solid #E2E8F0;
+}
+
+.emptyState {
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+
+.emptyTokens {
+  border: 1px solid #E2E8F0;
+}
+
+/* ============================================================================
+   AJUSTES FINALES PARA FONDO BLANCO PERFECTO
+   ============================================================================ */
+
+.loadingState {
+  background: #FFFFFF;
+}
+
+.errorState {
+  background: #FFFFFF;
+}
+
+.pedidoStat {
+  background: #FFFFFF;
+}
+
+.pedidoHeader {
+  background: #FFFFFF;
+}
+
+.pedidoMeta {
+  background: #FFFFFF;
+}
+
+/* Asegurar que no haya fondos grises residuales */
+.generalTab,
+.pedidosTab,
+.resenasTab,
+.historialTab,
+.seguridadTab {
+  background: #FFFFFF;
+}
+
+/* ============================================================================
+   CONTRASTE MEJORADO PARA TEXTO EN FONDO BLANCO
+   ============================================================================ */
+
+.spinner {
+  border: 4px solid #E2E8F0;
+  border-top: 4px solid #D4AF37;
+}
+
+.tokenValue {
+  background: #F1F5F9;
+  color: #475569;
+}
+
+/* Final del archivo CSS */

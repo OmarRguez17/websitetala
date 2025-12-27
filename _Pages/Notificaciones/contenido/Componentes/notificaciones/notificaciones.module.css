@@ -1,0 +1,1096 @@
+/* CONTAINER PRINCIPAL */
+.container {
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 24px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ============================================================================
+   HEADER MEJORADO
+   ============================================================================ */
+.header {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 50%, #F4D03F 100%);
+    border-radius: 24px;
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: 
+        0 20px 40px rgba(184, 134, 11, 0.15),
+        0 8px 16px rgba(184, 134, 11, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+.headerContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.titleSection {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.iconContainer {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.iconContainer ion-icon {
+    font-size: 32px;
+    color: white;
+}
+
+.titleInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.markAllButton {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    font-size: 15px;
+    backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+}
+
+.markAllButton::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.markAllButton:hover::before {
+    left: 100%;
+}
+
+.markAllButton:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.markAllButton ion-icon {
+    font-size: 20px;
+}
+
+/* Mensaje de Login */
+.loginMessage {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 20px 24px;
+    border-radius: 16px;
+    margin-top: 24px;
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.loginMessageIcon {
+    width: 48px;
+    height: 48px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.loginMessageIcon ion-icon {
+    font-size: 24px;
+    color: white;
+}
+
+.loginMessageContent {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: white;
+    font-weight: 500;
+}
+
+.miniLoginButton {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    text-decoration: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    backdrop-filter: blur(10px);
+}
+
+.miniLoginButton:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+}
+
+/* ============================================================================
+   FILTROS MODERNOS
+   ============================================================================ */
+.filtersContainer {
+    margin-bottom: 32px;
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    background: #f8f9fa;
+    padding: 8px;
+    border-radius: 16px;
+    max-width: max-content;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.filterButton {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    color: #6c757d;
+    padding: 12px 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    font-size: 14px;
+    min-width: 120px;
+    position: relative;
+}
+
+.filterLabel {
+    flex: 1;
+    text-align: left;
+}
+
+.filterCount {
+    background: #e9ecef;
+    color: #495057;
+    border-radius: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.filterButton:hover {
+    background: rgba(184, 134, 11, 0.1);
+    color: #B8860B;
+    transform: translateY(-1px);
+}
+
+.filterButton:hover .filterCount {
+    background: rgba(184, 134, 11, 0.15);
+    color: #B8860B;
+}
+
+.filterButton.active {
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+    color: white;
+    box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
+}
+
+.filterButton.active .filterCount {
+    background: rgba(255, 255, 255, 0.25);
+    color: white;
+}
+
+/* ============================================================================
+   CONTENIDO PRINCIPAL
+   ============================================================================ */
+.content {
+    background: #ffffff;
+    border-radius: 24px;
+    box-shadow: 
+        0 1px 3px rgba(0, 0, 0, 0.05),
+        0 8px 24px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    border: 1px solid #f0f0f0;
+}
+
+/* ============================================================================
+   ESTADOS ESPECIALES
+   ============================================================================ */
+.loadingState, .errorState, .emptyState {
+    text-align: center;
+    padding: 80px 40px;
+    background: #ffffff;
+}
+
+.loadingSpinner {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #DAA520;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.errorIcon, .emptyIcon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    opacity: 0.8;
+}
+
+.errorIcon ion-icon, .emptyIcon ion-icon {
+    font-size: 40px;
+    color: white;
+}
+
+.loadingState h3, .errorState h3, .emptyState h3 {
+    margin: 0 0 12px 0;
+    font-size: 24px;
+    color: #333333;
+    font-weight: 600;
+}
+
+.loadingState p, .errorState p, .emptyState p {
+    font-size: 16px;
+    color: #6c757d;
+    margin: 0 0 24px 0;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.5;
+}
+
+.retryButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border: none;
+    padding: 16px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.25);
+}
+
+.retryButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(220, 53, 69, 0.3);
+}
+
+/* ============================================================================
+   LISTA DE NOTIFICACIONES
+   ============================================================================ */
+.notificationsList {
+    background: #ffffff;
+}
+
+.notificationCard {
+    background: #ffffff;
+    border-bottom: 1px solid #f0f0f0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.notificationCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(184, 134, 11, 0.03), transparent);
+    transition: left 0.6s ease;
+}
+
+.notificationCard:hover::before {
+    left: 100%;
+}
+
+.notificationCard:hover {
+    background: #fafbfc;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.notificationCard:last-child {
+    border-bottom: none;
+}
+
+.notificationCard.unread {
+    background: linear-gradient(to right, #fff8f0 0%, #ffffff 50%);
+    border-left: 4px solid #DAA520;
+}
+
+.notificationCard.expanded {
+    background: #ffffff;
+    box-shadow: 
+        0 8px 25px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.notificationCard.marking {
+    transform: scale(0.99);
+    background: #f8f9fa;
+}
+
+/* Header de la notificación */
+.notificationHeader {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 24px 32px;
+    position: relative;
+}
+
+.notificationIcon {
+    width: 48px;
+    height: 48px;
+    background: #DAA520;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(218, 165, 32, 0.25);
+    position: relative;
+}
+
+.notificationIcon::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, transparent 100%);
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+.notificationIcon ion-icon {
+    font-size: 24px;
+    position: relative;
+    z-index: 1;
+}
+
+.notificationPreview {
+    flex: 1;
+    min-width: 0;
+}
+
+.notificationMeta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+    gap: 16px;
+}
+
+.notificationTitle {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+    line-height: 1.3;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.notificationTime {
+    color: #6c757d;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    background: #f8f9fa;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.notificationSnippet {
+    margin: 0;
+    color: #6c757d;
+    line-height: 1.5;
+    font-size: 15px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.notificationControls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.unreadDot {
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #ff4757 0%, #ff3742 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 2px 8px rgba(255, 71, 87, 0.4),
+        0 0 0 3px rgba(255, 71, 87, 0.1);
+    animation: pulseGlow 2s infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 
+            0 2px 8px rgba(255, 71, 87, 0.4),
+            0 0 0 3px rgba(255, 71, 87, 0.1);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 
+            0 4px 12px rgba(255, 71, 87, 0.6),
+            0 0 0 6px rgba(255, 71, 87, 0.2);
+    }
+}
+
+.expandIcon {
+    width: 32px;
+    height: 32px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    transition: all 0.3s ease;
+}
+
+.expandIcon ion-icon {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+}
+
+.notificationCard:hover .expandIcon {
+    background: #e9ecef;
+    color: #495057;
+}
+
+.notificationCard.expanded .expandIcon {
+    background: #DAA520;
+    color: white;
+    transform: rotate(180deg);
+}
+
+/* ============================================================================
+   CONTENIDO EXPANDIDO
+   ============================================================================ */
+.notificationBody {
+    padding: 0 32px 32px 100px;
+    animation: expandDown 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: linear-gradient(to bottom, rgba(248, 249, 250, 0.5) 0%, #ffffff 100%);
+    border-top: 1px solid #f0f0f0;
+    margin-top: 16px;
+    position: relative;
+}
+
+.notificationBody::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 32px;
+    right: 32px;
+    height: 1px;
+    background: linear-gradient(to right, transparent 0%, #e9ecef 50%, transparent 100%);
+}
+
+@keyframes expandDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+        transform: translateY(0);
+    }
+}
+
+.notificationFullDate {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.notificationFullDate ion-icon {
+    font-size: 16px;
+    color: #B8860B;
+}
+
+.notificationMessage {
+    color: #333333;
+    line-height: 1.7;
+    font-size: 16px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #f0f0f0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.notificationImage {
+    margin: 24px 0;
+    text-align: center;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+    border: 1px solid #e9ecef;
+}
+
+.notificationImage img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.notificationImage img:hover {
+    transform: scale(1.02);
+}
+
+.notificationActions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+.notificationLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(184, 134, 11, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+.notificationLink::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+}
+
+.notificationLink:hover::before {
+    left: 100%;
+}
+
+.notificationLink:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(184, 134, 11, 0.35);
+}
+
+.notificationLink ion-icon {
+    font-size: 18px;
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+@media (max-width: 1024px) {
+    .container {
+        padding: 20px;
+    }
+    
+    .header {
+        padding: 24px;
+    }
+    
+    .title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header {
+        padding: 20px;
+        margin-bottom: 24px;
+    }
+
+    .headerContent {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .titleSection {
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .iconContainer {
+        align-self: center;
+        width: 56px;
+        height: 56px;
+    }
+
+    .iconContainer ion-icon {
+        font-size: 28px;
+    }
+
+    .title {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    .subtitle {
+        text-align: center;
+    }
+
+    .markAllButton {
+        align-self: center;
+        padding: 14px 20px;
+    }
+
+    .loginMessage {
+        flex-direction: column;
+        text-align: center;
+        gap: 16px;
+    }
+
+    .loginMessageContent {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .filters {
+        flex-direction: column;
+        background: transparent;
+        padding: 0;
+        gap: 8px;
+    }
+
+    .filterButton {
+        background: white;
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .filterButton.active {
+        border-color: #DAA520;
+    }
+
+    .content {
+        border-radius: 16px;
+    }
+
+    .notificationHeader {
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .notificationIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .notificationIcon ion-icon {
+        font-size: 20px;
+    }
+
+    .notificationTitle {
+        font-size: 16px;
+    }
+
+    .notificationMeta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .notificationTime {
+        align-self: flex-start;
+    }
+
+    .notificationBody {
+        padding: 0 20px 24px 76px;
+    }
+
+    .notificationBody::before {
+        left: 20px;
+        right: 20px;
+    }
+
+    .notificationMessage {
+        padding: 16px;
+        font-size: 15px;
+    }
+
+    .notificationActions {
+        justify-content: center;
+    }
+
+    .loadingState, .errorState, .emptyState {
+        padding: 60px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+    }
+
+    .header {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .iconContainer {
+        width: 48px;
+        height: 48px;
+    }
+
+    .iconContainer ion-icon {
+        font-size: 24px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .markAllButton {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+
+    .markAllButton span {
+        display: none;
+    }
+
+    .content {
+        border-radius: 12px;
+    }
+
+    .notificationHeader {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .notificationIcon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .notificationIcon ion-icon {
+        font-size: 18px;
+    }
+
+    .notificationTitle {
+        font-size: 15px;
+    }
+
+    .notificationSnippet {
+        font-size: 14px;
+    }
+
+    .notificationTime {
+        font-size: 12px;
+        padding: 3px 6px;
+    }
+
+    .notificationBody {
+        padding: 0 16px 20px 64px;
+    }
+
+    .notificationBody::before {
+        left: 16px;
+        right: 16px;
+    }
+
+    .notificationMessage {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .notificationFullDate {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+
+    .loginMessage {
+        padding: 16px;
+    }
+
+    .loginMessageIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .loginMessageIcon ion-icon {
+        font-size: 20px;
+    }
+
+    .miniLoginButton {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .loadingState, .errorState, .emptyState {
+        padding: 40px 16px;
+    }
+
+    .errorIcon, .emptyIcon {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 20px;
+    }
+
+    .errorIcon ion-icon, .emptyIcon ion-icon {
+        font-size: 30px;
+    }
+
+    .loadingState h3, .errorState h3, .emptyState h3 {
+        font-size: 20px;
+    }
+
+    .loadingState p, .errorState p, .emptyState p {
+        font-size: 14px;
+    }
+}
+
+/* ============================================================================
+   MEJORAS DE ACCESIBILIDAD
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+    .pulseGlow,
+    .spinner,
+    .expandDown {
+        animation: none !important;
+    }
+    
+    .notificationCard,
+    .filterButton,
+    .markAllButton,
+    .notificationLink,
+    .expandIcon ion-icon {
+        transition: none !important;
+    }
+    
+    .notificationCard::before,
+    .markAllButton::before,
+    .notificationLink::before {
+        display: none !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    /* Mantener siempre el tema claro - override para dark mode */
+    .container,
+    .content,
+    .notificationsList,
+    .notificationCard,
+    .loadingState,
+    .errorState,
+    .emptyState,
+    .notificationMessage,
+    .notificationBody {
+        background: #ffffff !important;
+        color: #333333 !important;
+    }
+}
+
+/* ============================================================================
+   FOCUS STATES PARA ACCESIBILIDAD
+   ============================================================================ */
+.filterButton:focus,
+.markAllButton:focus,
+.notificationCard:focus,
+.notificationLink:focus,
+.retryButton:focus {
+    outline: 2px solid #DAA520;
+    outline-offset: 2px;
+}
+
+.notificationCard:focus {
+    background: #fafbfc;
+    box-shadow: 0 0 0 2px #DAA520;
+}
+
+/* ============================================================================
+   ANIMACIONES ADICIONALES
+   ============================================================================ */
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.notificationCard {
+    animation: slideInFromTop 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.notificationCard:nth-child(1) { animation-delay: 0.05s; }
+.notificationCard:nth-child(2) { animation-delay: 0.1s; }
+.notificationCard:nth-child(3) { animation-delay: 0.15s; }
+.notificationCard:nth-child(4) { animation-delay: 0.2s; }
+.notificationCard:nth-child(5) { animation-delay: 0.25s; }
+
+/* ============================================================================
+   OVERRIDE FINAL PARA GARANTIZAR FONDO BLANCO
+   ============================================================================ */
+.container,
+.content,
+.notificationsList,
+.notificationCard,
+.notificationBody,
+.notificationMessage,
+.loadingState,
+.errorState,
+.emptyState {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+}
+
+.notificationTitle,
+.notificationMessage,
+.notificationSnippet,
+.loadingState h3,
+.errorState h3,
+.emptyState h3 {
+    color: #333333 !important;
+}
+
+.notificationTime,
+.loadingState p,
+.errorState p,
+.emptyState p,
+.notificationFullDate,
+.subtitle {
+    color: #6c757d !important;
+}

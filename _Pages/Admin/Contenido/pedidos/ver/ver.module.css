@@ -1,0 +1,1699 @@
+/* ============================================================================
+   VER PEDIDO - DISEÑO MODERNO TALABARTERÍA RODRÍGUEZ
+   ============================================================================ */
+
+/* Container principal */
+.pedidosContainer {
+    min-height: 100vh;
+    padding: 0;
+    max-width: 100%;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #1E293B;
+    background: #FFFFFF;
+}
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+.pedidosHeader {
+    background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+    border-radius: 0;
+    padding: 32px;
+    color: #FFFFFF;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.pedidosHeader::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+}
+
+.headerContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.headerText .title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(45deg, #FFFFFF, rgba(255,255,255,0.8));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.headerText .subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.headerActions {
+    display: flex;
+    gap: 12px;
+}
+
+.backButton,
+.editButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(100, 116, 139, 0.3);
+}
+
+.backButton {
+    background: linear-gradient(135deg, #64748B, #475569);
+}
+
+.editButton {
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+}
+
+.backButton:hover,
+.editButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+}
+
+.editButton:hover {
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+/* ============================================================================
+   ESTADOS PRINCIPALES
+   ============================================================================ */
+
+.estadosGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin: 24px;
+}
+
+.estadoCard {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    border: 1px solid #E2E8F0;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.estadoCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #D4AF37, #B8860B);
+}
+
+.estadoCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.estadoIcon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.estadoContent {
+    flex: 1;
+}
+
+.estadoContent h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0 0 4px 0;
+}
+
+.estadoContent p {
+    font-size: 14px;
+    color: #64748B;
+    margin: 0 0 8px 0;
+}
+
+.cambiarEstadoBtn {
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    border: none;
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cambiarEstadoBtn:hover {
+    background: linear-gradient(135deg, #B8860B, #9A7209);
+    transform: translateY(-1px);
+}
+
+.metodoPago,
+.itemsCount {
+    font-size: 12px;
+    color: #9CA3AF;
+    font-weight: 500;
+}
+
+/* ============================================================================
+   ACCIONES RÁPIDAS
+   ============================================================================ */
+
+.accionesRapidas {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 24px;
+    flex-wrap: wrap;
+}
+
+.accionBtn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #F8FAFC, #F1F5F9);
+    border: 2px solid #E2E8F0;
+    border-radius: 10px;
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 140px;
+    justify-content: center;
+}
+
+.accionBtn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    border-color: #D4AF37;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.accionBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.accionBtn ion-icon {
+    font-size: 16px;
+}
+
+/* ============================================================================
+   GRID DE CONTENIDO
+   ============================================================================ */
+
+.contenidoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 24px;
+    margin: 24px;
+}
+
+.seccionCard {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E2E8F0;
+    transition: all 0.3s ease;
+}
+
+.seccionCard:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.productosCard {
+    grid-column: 1 / -1;
+}
+
+.historialCard,
+.seguimientoCard {
+    grid-column: 1 / -1;
+}
+
+.seccionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.seccionHeader h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.seccionHeader ion-icon {
+    font-size: 20px;
+    color: #D4AF37;
+}
+
+.verClienteBtn {
+    background: linear-gradient(135deg, #059669, #047857);
+    border: none;
+    border-radius: 6px;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.verClienteBtn:hover {
+    background: linear-gradient(135deg, #047857, #065f46);
+    transform: translateY(-1px);
+}
+
+.metodoEnvio,
+.totalItems {
+    font-size: 12px;
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    color: #92400E;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* ============================================================================
+   INFORMACIÓN DEL CLIENTE
+   ============================================================================ */
+
+.clienteInfo {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.clienteAvatar {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 24px;
+    flex-shrink: 0;
+}
+
+.clienteDetalles {
+    flex: 1;
+}
+
+.clienteDetalles h4 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0 0 8px 0;
+}
+
+.clienteContacto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contactoItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #64748B;
+}
+
+.contactoItem ion-icon {
+    font-size: 14px;
+    color: #9CA3AF;
+}
+
+/* ============================================================================
+   DIRECCIÓN DE ENVÍO
+   ============================================================================ */
+
+.direccionInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.direccionTexto p {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.5;
+}
+
+.direccionTexto p:first-child {
+    font-weight: 600;
+    color: #1E293B;
+}
+
+.seguimientoInfo {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.seguimientoLabel {
+    font-size: 12px;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.seguimientoNumero {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: #D4AF37;
+    background: #FFFFFF;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid #FEF3C7;
+    width: fit-content;
+}
+
+/* ============================================================================
+   PRODUCTOS DEL PEDIDO
+   ============================================================================ */
+
+.productosLista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.productoItem {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.productoItem:hover {
+    background: #F1F5F9;
+    border-color: #D4AF37;
+}
+
+.productoImagen {
+    width: 80px;
+    height: 80px;
+    background: #F1F5F9;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.productoImagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.productoImagen ion-icon {
+    font-size: 32px;
+    color: #9CA3AF;
+}
+
+.productoInfo {
+    flex: 1;
+}
+
+.productoInfo h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1E293B;
+    margin: 0 0 4px 0;
+}
+
+.productoSku {
+    font-size: 12px;
+    color: #9CA3AF;
+    margin: 0 0 6px 0;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+}
+
+.productoDescripcion {
+    font-size: 13px;
+    color: #64748B;
+    margin: 0;
+    line-height: 1.4;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.productoDetalles {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    min-width: 120px;
+}
+
+.cantidad {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.cantidadLabel {
+    font-size: 11px;
+    color: #9CA3AF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cantidadValue {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+    background: #D4AF37;
+    color: #FFFFFF;
+    padding: 4px 8px;
+    border-radius: 6px;
+    min-width: 32px;
+    text-align: center;
+}
+
+.precios {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.precioUnitario {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.precioTotal {
+    font-size: 16px;
+    font-weight: 700;
+    color: #059669;
+}
+
+/* ============================================================================
+   RESUMEN FINANCIERO
+   ============================================================================ */
+
+.resumenFinanciero {
+    background: linear-gradient(135deg, #F8FAFC, #F1F5F9);
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.resumenLinea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.resumenLinea.total {
+    border-top: 2px solid #D4AF37;
+    margin-top: 8px;
+    padding-top: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.metodoPagoInfo {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #E2E8F0;
+    font-size: 13px;
+    color: #64748B;
+}
+
+/* ============================================================================
+   INFORMACIÓN DE PAGO PAYPAL
+   ============================================================================ */
+
+.paypalInfo {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+.paypalItem {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px;
+    background: #F8FAFC;
+    border-radius: 6px;
+    border-left: 4px solid #0070BA;
+}
+
+.paypalLabel {
+    font-size: 11px;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.paypalValue {
+    font-size: 13px;
+    font-weight: 500;
+    color: #1E293B;
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    word-break: break-all;
+}
+
+.paypalStatus {
+    font-size: 13px;
+    font-weight: 700;
+    color: #059669;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+   NOTAS DEL PEDIDO
+   ============================================================================ */
+
+.notasContent {
+    background: #FEF3C7;
+    border: 1px solid #F59E0B;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.notasContent p {
+    margin: 0;
+    font-size: 14px;
+    color: #92400E;
+    line-height: 1.6;
+    font-style: italic;
+}
+
+/* ============================================================================
+   HISTORIAL DE CAMBIOS
+   ============================================================================ */
+
+.historialLista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.historialItem {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: #F8FAFC;
+    border-radius: 8px;
+    border-left: 4px solid #D4AF37;
+}
+
+.historialIcono {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.historialContent {
+    flex: 1;
+}
+
+.historialEstados {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.estadoAnterior,
+.estadoNuevo {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.historialEstados ion-icon {
+    color: #64748B;
+    font-size: 14px;
+}
+
+.historialDetalles {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.historialFecha {
+    font-size: 12px;
+    color: #64748B;
+    font-weight: 500;
+}
+
+.historialUsuario {
+    font-size: 12px;
+    color: #D4AF37;
+    font-weight: 600;
+}
+
+.historialComentario {
+    font-size: 13px;
+    color: #374151;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* ============================================================================
+   SEGUIMIENTO DE ENVÍO
+   ============================================================================ */
+
+.seguimientoLista {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.seguimientoItem {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+    border: 1px solid #BBF7D0;
+    border-radius: 8px;
+}
+
+.seguimientoIcono {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #059669, #047857);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.seguimientoContent {
+    flex: 1;
+}
+
+.seguimientoContent h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1E293B;
+    margin: 0 0 4px 0;
+}
+
+.seguimientoFecha {
+    font-size: 12px;
+    color: #64748B;
+    margin: 0 0 4px 0;
+}
+
+.seguimientoUbicacion {
+    font-size: 12px;
+    color: #047857;
+    margin: 0;
+    font-weight: 500;
+}
+
+/* ============================================================================
+   MODALES
+   ============================================================================ */
+
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal {
+    background: #FFFFFF;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: scaleIn 0.3s ease;
+}
+
+.modalEmail {
+    background: #FFFFFF;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 600px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: scaleIn 0.3s ease;
+}
+
+.modalHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #E2E8F0;
+    background: linear-gradient(135deg, #F8FAFC 0%, #F1F5F9 100%);
+    border-radius: 12px 12px 0 0;
+}
+
+.modalHeader h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.modalCloseBtn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: #F1F5F9;
+    color: #64748B;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modalCloseBtn:hover:not(:disabled) {
+    background: #EF4444;
+    color: #FFFFFF;
+}
+
+.modalBody {
+    padding: 24px;
+}
+
+.estadoSelector {
+    margin: 20px 0;
+}
+
+.estadoSelector label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #FFFFFF;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.select:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.formGroup {
+    margin-bottom: 16px;
+}
+
+.formGroup label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.input,
+.textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #FFFFFF;
+    color: #374151;
+    transition: all 0.3s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.input:focus,
+.textarea:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 120px;}
+
+.modalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #E2E8F0;
+    background: #F8FAFC;
+    border-radius: 0 0 12px 12px;
+}
+
+.modalBtnSecondary,
+.modalBtnPrimary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    justify-content: center;
+}
+
+.modalBtnSecondary {
+    background: #F1F5F9;
+    color: #64748B;
+    border: 2px solid #E2E8F0;
+}
+
+.modalBtnSecondary:hover:not(:disabled) {
+    background: #E2E8F0;
+    color: #374151;
+}
+
+.modalBtnPrimary {
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.modalBtnPrimary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.modalBtnSecondary:disabled,
+.modalBtnPrimary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.estadoBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================================================
+   ESTADOS DE CARGA Y ERROR
+   ============================================================================ */
+
+.loadingState,
+.errorState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: #64748B;
+    text-align: center;
+}
+
+.loadingState .spinner {
+    margin-bottom: 16px;
+}
+
+.errorState ion-icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+    color: #EF4444;
+}
+
+.errorState h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 8px;
+}
+
+.errorState p {
+    margin-bottom: 24px;
+    max-width: 400px;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #F1F5F9;
+    border-top: 3px solid #D4AF37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.procesandoIndicator {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #1E293B;
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1001;
+    animation: slideInRight 0.3s ease;
+}
+
+.procesandoContent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.procesandoContent .spinner {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+    from { 
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to { 
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1200px) {
+    .contenidoGrid {
+        grid-template-columns: 1fr;
+    }
+    
+    .productosCard,
+    .historialCard,
+    .seguimientoCard {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 992px) {
+    .pedidosContainer {
+        padding: 0;
+    }
+    
+    .estadosGrid {
+        margin: 16px;
+        grid-template-columns: 1fr;
+    }
+    
+    .accionesRapidas {
+        margin: 16px;
+    }
+    
+    .contenidoGrid {
+        margin: 16px;
+    }
+    
+    .headerContent {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
+    .clienteInfo {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .productoItem {
+        flex-direction: column;
+    }
+    
+    .productoDetalles {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    
+    .paypalInfo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .pedidosHeader {
+        padding: 20px;
+    }
+    
+    .headerText .title {
+        font-size: 24px;
+    }
+    
+    .estadoCard {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+    }
+    
+    .accionesRapidas {
+        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+    }
+    
+    .seccionCard {
+        padding: 16px;
+    }
+    
+    .contenidoGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    
+    .productoItem {
+        padding: 12px;
+    }
+    
+    .productoImagen {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .historialItem {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .historialEstados {
+        justify-content: center;
+    }
+    
+    .historialDetalles {
+        justify-content: center;
+    }
+    
+    .seguimientoItem {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .modalEmail,
+    .modal {
+        margin: 10px;
+        max-width: calc(100vw - 20px);
+    }
+    
+    .modalActions {
+        flex-direction: column;
+    }
+    
+    .modalBtnSecondary,
+    .modalBtnPrimary {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .estadosGrid {
+        margin: 12px;
+    }
+    
+    .accionesRapidas {
+        margin: 12px;
+        grid-template-columns: 1fr;
+    }
+    
+    .contenidoGrid {
+        margin: 12px;
+    }
+    
+    .seccionCard {
+        padding: 12px;
+    }
+    
+    .estadoCard {
+        padding: 16px;
+    }
+    
+    .estadoIcon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .estadoContent h3 {
+        font-size: 16px;
+    }
+    
+    .productoItem {
+        gap: 12px;
+    }
+    
+    .productoImagen {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .productoImagen ion-icon {
+        font-size: 24px;
+    }
+    
+    .procesandoIndicator {
+        top: 10px;
+        right: 10px;
+        left: 10px;
+    }
+}
+
+/* ============================================================================
+   ANIMACIONES
+   ============================================================================ */
+
+.estadoCard {
+    animation: slideInUp 0.5s ease;
+}
+
+.estadoCard:nth-child(1) { animation-delay: 0.1s; }
+.estadoCard:nth-child(2) { animation-delay: 0.2s; }
+.estadoCard:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.seccionCard {
+    animation: fadeInScale 0.5s ease;
+}
+
+.seccionCard:nth-child(1) { animation-delay: 0.1s; }
+.seccionCard:nth-child(2) { animation-delay: 0.2s; }
+.seccionCard:nth-child(3) { animation-delay: 0.3s; }
+.seccionCard:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.productoItem {
+    animation: fadeInRow 0.3s ease;
+}
+
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.historialItem {
+    animation: slideInLeft 0.5s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.seguimientoItem {
+    animation: slideInRight 0.5s ease;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================================================
+   ESTADOS DE FOCUS PARA ACCESIBILIDAD
+   ============================================================================ */
+
+.backButton:focus-visible,
+.editButton:focus-visible,
+.cambiarEstadoBtn:focus-visible,
+.verClienteBtn:focus-visible,
+.accionBtn:focus-visible,
+.modalBtnSecondary:focus-visible,
+.modalBtnPrimary:focus-visible,
+.modalCloseBtn:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+}
+
+.select:focus-visible,
+.input:focus-visible,
+.textarea:focus-visible {
+    outline: none;
+}
+
+/* ============================================================================
+   MODO DE ALTO CONTRASTE
+   ============================================================================ */
+
+@media (prefers-contrast: high) {
+    .pedidosHeader {
+        background: #000000;
+        border: 2px solid #FFFFFF;
+    }
+    
+    .seccionCard,
+    .estadoCard,
+    .modal,
+    .modalEmail {
+        border: 2px solid #000000;
+    }
+    
+    .editButton,
+    .cambiarEstadoBtn,
+    .verClienteBtn,
+    .modalBtnPrimary {
+        background: #000000;
+        border: 2px solid #FFFFFF;
+    }
+    
+    .estadoBadge {
+        border: 1px solid #000000;
+    }
+}
+
+/* ============================================================================
+   MODO DE MOVIMIENTO REDUCIDO
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .backButton,
+    .editButton,
+    .cambiarEstadoBtn,
+    .verClienteBtn,
+    .accionBtn,
+    .modalBtnSecondary,
+    .modalBtnPrimary,
+    .modalCloseBtn,
+    .estadoCard,
+    .seccionCard,
+    .productoItem,
+    .historialItem,
+    .seguimientoItem,
+    .modalOverlay,
+    .modal,
+    .modalEmail,
+    .procesandoIndicator,
+    .spinner {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* ============================================================================
+   TOOLTIPS PARA ACCIONES
+   ============================================================================ */
+
+.accionBtn {
+    position: relative;
+}
+
+.accionBtn::after {
+    content: attr(title);
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1E293B;
+    color: #FFFFFF;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 10;
+}
+
+.accionBtn:hover::after {
+    opacity: 1;
+}
+
+/* ============================================================================
+   EFECTOS HOVER MEJORADOS
+   ============================================================================ */
+
+.estadoBadge {
+    position: relative;
+    overflow: hidden;
+}
+
+.estadoBadge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+.estadoBadge:hover::before {
+    left: 100%;
+}
+
+.productoItem {
+    position: relative;
+    overflow: hidden;
+}
+
+.productoItem::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.productoItem:hover::before {
+    left: 100%;
+}
+
+/* ============================================================================
+   CLASES UTILITARIAS
+   ============================================================================ */
+
+.textCenter {
+    text-align: center;
+}
+
+.textRight {
+    text-align: right;
+}
+
+.fontBold {
+    font-weight: 700;
+}
+
+.colorGold {
+    color: #D4AF37;
+}
+
+.colorSuccess {
+    color: #10B981;
+}
+
+.colorWarning {
+    color: #F59E0B;
+}
+
+.colorDanger {
+    color: #EF4444;
+}
+
+.colorMuted {
+    color: #64748B;
+}
+
+.bgGold {
+    background-color: #D4AF37;
+}
+
+.bgSuccess {
+    background-color: #10B981;
+}
+
+.bgWarning {
+    background-color: #F59E0B;
+}
+
+.bgDanger {
+    background-color: #EF4444;
+}
+
+.bgMuted {
+    background-color: #64748B;
+}
+
+.borderGold {
+    border-color: #D4AF37;
+}
+
+/* ============================================================================
+   ESTADOS ESPECIALES
+   ============================================================================ */
+
+.productoItem[data-agotado="true"] {
+    opacity: 0.6;
+    background: linear-gradient(135deg, #FEF2F2, #F8FAFC);
+    border-color: #FECACA;
+}
+
+.productoItem[data-agotado="true"]::after {
+    content: 'AGOTADO';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #EF4444;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.estadoCard[data-urgente="true"] {
+    border-left: 4px solid #EF4444;
+    background: linear-gradient(135deg, #FEF2F2, #FFFFFF);
+}
+
+.estadoCard[data-vip="true"] {
+    border-left: 4px solid #8B5CF6;
+    background: linear-gradient(135deg, #F3F4F6, #FFFFFF);
+}
+
+/* ============================================================================
+   MEJORAS FINALES
+   ============================================================================ */
+
+.seccionCard:last-child {
+    margin-bottom: 0;
+}
+
+.productoItem:last-child {
+    margin-bottom: 0;
+}
+
+.historialItem:last-child {
+    margin-bottom: 0;
+}
+
+.headerText .title {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.estadoContent h3 {
+    text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+.resumenFinanciero {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 50%, #F59E0B 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.editButton {
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.editButton:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}
+
+.accionBtn:active {
+    transform: translateY(1px);
+}
+
+.modalBtnPrimary:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+}

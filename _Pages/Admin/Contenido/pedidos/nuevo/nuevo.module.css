@@ -1,0 +1,1336 @@
+/* ============================================================================
+   CREAR NUEVO PEDIDO - DISEÑO MODERNO TALABARTERÍA RODRÍGUEZ
+   INCLUYE ESTILOS PARA PEDIDOS POR IMAGEN
+   ============================================================================ */
+
+/* Container principal */
+.pedidosContainer {
+    min-height: 100vh;
+    padding: 0;
+    max-width: 100%;
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #1E293B;
+    background: #FFFFFF;
+}
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+.pedidosHeader {
+    background: linear-gradient(135deg, #1E293B 0%, #334155 100%);
+    border-radius: 0;
+    padding: 32px;
+    color: #FFFFFF;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+}
+
+.pedidosHeader::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+}
+
+.headerContent {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.headerText .title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    background: linear-gradient(45deg, #FFFFFF, rgba(255,255,255,0.8));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.headerText .subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.headerActions {
+    display: flex;
+    gap: 12px;
+}
+
+.backButton {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #64748B, #475569);
+    border: none;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(100, 116, 139, 0.3);
+}
+
+.backButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+    background: linear-gradient(135deg, #475569, #334155);
+}
+
+/* ============================================================================
+   NUEVOS ESTILOS PARA BADGES DE ADMIN
+   ============================================================================ */
+
+.badgeHeader {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+    margin-left: 12px;
+    position: relative;
+    top: -2px;
+}
+
+.badge {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-left: 8px;
+}
+
+/* ============================================================================
+   SELECCIÓN DE TIPO DE PEDIDO
+   ============================================================================ */
+
+.tiposPedidoContainer {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.tiposPedidoGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 32px;
+    align-items: stretch;
+}
+
+.tipoPedidoCard {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 32px 24px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border: 2px solid #E2E8F0;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.tipoPedidoCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    transition: left 0.6s ease;
+}
+
+.tipoPedidoCard:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    border-color: #D4AF37;
+}
+
+.tipoPedidoCard:hover::before {
+    left: 100%;
+}
+
+.tipoPedidoCard.especial {
+    border-color: #8B5CF6;
+    background: linear-gradient(135deg, #FAFAFA 0%, #F8F9FF 100%);
+}
+
+.tipoPedidoCard.especial:hover {
+    border-color: #7C3AED;
+    box-shadow: 0 12px 35px rgba(139, 92, 246, 0.2);
+}
+
+.tipoPedidoIcon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 36px;
+    box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+}
+
+.tipoPedidoCard.especial .tipoPedidoIcon {
+    background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+}
+
+.tipoPedidoCard h3 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.tipoPedidoCard p {
+    font-size: 16px;
+    color: #64748B;
+    margin: 0 0 20px 0;
+    line-height: 1.5;
+}
+
+.tipoPedidoFeatures {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+}
+
+.tipoPedidoFeatures span {
+    font-size: 14px;
+    color: #374151;
+    padding: 8px 0;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+.tipoPedidoFeatures span:last-child {
+    border-bottom: none;
+}
+
+/* ============================================================================
+   ESTILOS PARA UPLOAD DE IMAGEN
+   ============================================================================ */
+
+.imageUploadArea {
+    margin-bottom: 24px;
+}
+
+.dropZoneModerno {
+    border: 3px dashed #D4AF37;
+    border-radius: 16px;
+    padding: 40px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.dropZoneModerno:hover {
+    border-color: #B8860B;
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    transform: translateY(-2px);
+}
+
+.dropZoneContent {
+    position: relative;
+    z-index: 2;
+}
+
+.uploadIcon {
+    font-size: 48px;
+    color: #D4AF37;
+    margin-bottom: 16px;
+}
+
+.dropZoneModerno h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #92400E;
+    margin: 0 0 8px 0;
+}
+
+.dropZoneModerno p {
+    font-size: 16px;
+    color: #A16207;
+    margin: 0 0 20px 0;
+}
+
+.uploadActions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btnUpload,
+.btnUrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btnUpload {
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btnUpload:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btnUrl {
+    background: linear-gradient(135deg, #64748B, #475569);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(100, 116, 139, 0.3);
+}
+
+.btnUrl:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+}
+
+.uploadProgress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    color: #D4AF37;
+    font-weight: 600;
+}
+
+.hiddenInput {
+    display: none !important;
+}
+
+/* ============================================================================
+   PREVIEW DE IMAGEN
+   ============================================================================ */
+
+.imagenPreview {
+    margin-top: 20px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    position: relative;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.imagenPreview img {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.imagenOverlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    gap: 8px;
+}
+
+.deleteImageBtn {
+    width: 36px;
+    height: 36px;
+    background: rgba(239, 68, 68, 0.9);
+    border: none;
+    border-radius: 50%;
+    color: #FFFFFF;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.deleteImageBtn:hover {
+    background: rgba(220, 38, 38, 0.95);
+    transform: scale(1.1);
+}
+
+/* ============================================================================
+   FORMULARIO
+   ============================================================================ */
+
+.formularioContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-bottom: 32px;
+}
+
+.formSection {
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #E2E8F0;
+}
+
+.sectionHeader {
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #D4AF37;
+}
+
+.sectionHeader h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1E293B;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.formGroup {
+    margin-bottom: 20px;
+}
+
+.formGroup label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.formGroup input,
+.formGroup select,
+.formGroup textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #E2E8F0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #FFFFFF;
+    color: #374151;
+    transition: all 0.3s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+    border-color: #D4AF37;
+    box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.1);
+}
+
+.formGroup textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+}
+
+.inputError {
+    border-color: #EF4444 !important;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1) !important;
+}
+
+.error {
+    display: block;
+    color: #EF4444;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* ============================================================================
+   BÚSQUEDA DE CLIENTES Y PRODUCTOS
+   ============================================================================ */
+
+.busquedaContainer {
+    position: relative;
+}
+
+.searchSpinner {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.busquedaResultados {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 2px solid #D4AF37;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    margin-top: 4px;
+}
+
+.clienteItem,
+.productoItem {
+    padding: 12px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid #E2E8F0;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.clienteItem:hover,
+.productoItem:hover {
+    background: #FEF3C7;
+}
+
+.clienteItem:last-child,
+.productoItem:last-child {
+    border-bottom: none;
+}
+
+.clienteInfo,
+.productoInfo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.clienteNombre,
+.productoNombre {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 2px;
+}
+
+.clienteEmail,
+.productoSku {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.clienteStats {
+    font-size: 12px;
+    color: #D4AF37;
+    font-weight: 600;
+}
+
+.productoPrecio {
+    font-size: 14px;
+    font-weight: 700;
+    color: #059669;
+}
+
+/* ============================================================================
+   CLIENTE SELECCIONADO
+   ============================================================================ */
+
+.clienteSeleccionado {
+    margin-top: 16px;
+    padding: 16px;
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    border-radius: 8px;
+    border: 1px solid #D4AF37;
+}
+
+.clienteSeleccionado h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #92400E;
+}
+
+.clienteCard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.clienteAvatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 20px;
+}
+
+.clienteData {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.clienteData .nombre {
+    font-size: 16px;
+    font-weight: 700;
+    color: #92400E;
+    margin-bottom: 2px;
+}
+
+.clienteData .email {
+    font-size: 14px;
+    color: #A16207;
+    margin-bottom: 2px;
+}
+
+.clienteData .stats {
+    font-size: 12px;
+    color: #92400E;
+}
+
+/* ============================================================================
+   PRODUCTOS DEL PEDIDO
+   ============================================================================ */
+
+.itemsPedido {
+    margin-top: 20px;
+    padding: 16px;
+    background: #F8FAFC;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+}
+
+.itemsPedido h4 {
+    margin: 0 0 16px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1E293B;
+}
+
+.itemsLista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.itemRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #FFFFFF;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+}
+
+.itemInfo {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.itemNombre {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1E293B;
+    margin-bottom: 2px;
+}
+
+.itemSku {
+    font-size: 12px;
+    color: #64748B;
+}
+
+.itemControls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cantidadControl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #F1F5F9;
+    border-radius: 6px;
+    padding: 4px;
+}
+
+.cantidadBtn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: #D4AF37;
+    color: #FFFFFF;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.cantidadBtn:hover {
+    background: #B8860B;
+    transform: scale(1.05);
+}
+
+.cantidad {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 600;
+    color: #1E293B;
+}
+
+.itemPrecio {
+    font-size: 14px;
+    font-weight: 700;
+    color: #059669;
+    min-width: 80px;
+    text-align: right;
+}
+
+.eliminarBtn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: #EF4444;
+    color: #FFFFFF;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.eliminarBtn:hover {
+    background: #DC2626;
+    transform: scale(1.05);
+}
+
+/* ============================================================================
+   RESUMEN DEL PEDIDO
+   ============================================================================ */
+
+.resumenContainer {
+    background: linear-gradient(135deg, #F8FAFC, #F1F5F9);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 2px solid #D4AF37;
+    margin-bottom: 32px;
+}
+
+.resumenContent h3 {
+    margin: 0 0 16px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+    text-align: center;
+}
+
+.resumenLinea {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 14px;
+    color: #374151;
+}
+
+.resumenLinea.total {
+    border-top: 2px solid #D4AF37;
+    margin-top: 8px;
+    padding-top: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+/* ============================================================================
+   BOTONES
+   ============================================================================ */
+
+.botonesContainer {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 24px 0;
+}
+
+.btnCancelar,
+.btnGuardar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 160px;
+    justify-content: center;
+}
+
+.btnCancelar {
+    background: linear-gradient(135deg, #64748B, #475569);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(100, 116, 139, 0.3);
+}
+
+.btnCancelar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 116, 139, 0.4);
+    background: linear-gradient(135deg, #475569, #334155);
+}
+
+.btnGuardar {
+    background: linear-gradient(135deg, #D4AF37, #B8860B);
+    color: #FFFFFF;
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btnGuardar:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+    background: linear-gradient(135deg, #B8860B, #9A7209);
+}
+
+.btnCancelar:disabled,
+.btnGuardar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ============================================================================
+   ESTADOS DE CARGA
+   ============================================================================ */
+
+.loadingState {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+    color: #64748B;
+}
+
+.loadingState .spinner {
+    margin-bottom: 16px;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 3px solid #F1F5F9;
+    border-top: 3px solid #D4AF37;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 1200px) {
+    .tiposPedidoGrid {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 992px) {
+    .pedidosContainer {
+        padding: 0;
+    }
+    
+    .formularioContainer,
+    .tiposPedidoContainer {
+        padding: 16px;
+    }
+    
+    .headerContent {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
+    .formRow {
+        grid-template-columns: 1fr;
+    }
+    
+    .itemRow {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    
+    .itemControls {
+        width: 100%;
+        justify-content: space-between;
+    }
+    
+    .tiposPedidoGrid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .tipoPedidoCard {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .pedidosHeader {
+        padding: 20px;
+    }
+    
+    .headerText .title {
+        font-size: 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .badgeHeader {
+        margin-left: 0;
+        margin-top: 4px;
+    }
+    
+    .formSection {
+        padding: 16px;
+    }
+    
+    .botonesContainer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .btnCancelar,
+    .btnGuardar {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .busquedaResultados {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90vw;
+        max-width: 400px;
+        max-height: 60vh;
+    }
+    
+    .tipoPedidoIcon {
+        width: 60px;
+        height: 60px;
+        font-size: 28px;
+    }
+    
+    .tipoPedidoCard h3 {
+        font-size: 20px;
+    }
+    
+    .dropZoneModerno {
+        padding: 30px 15px;
+    }
+    
+    .uploadActions {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btnUpload,
+    .btnUrl {
+        width: 100%;
+        max-width: 200px;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .formularioContainer,
+    .tiposPedidoContainer {
+        padding: 12px;
+    }
+    
+    .formSection {
+        padding: 12px;
+    }
+    
+    .resumenContainer {
+        padding: 16px;
+    }
+    
+    .itemRow {
+        padding: 8px;
+    }
+    
+    .cantidadControl {
+        flex-shrink: 0;
+    }
+    
+    .itemPrecio {
+        min-width: 60px;
+    }
+    
+    .tipoPedidoCard {
+        padding: 20px 16px;
+    }
+    
+    .tipoPedidoCard h3 {
+        font-size: 18px;
+        flex-direction: column;
+        gap: 4px;
+    }
+    
+    .dropZoneModerno h4 {
+        font-size: 18px;
+    }
+    
+    .dropZoneModerno p {
+        font-size: 14px;
+    }
+    
+    .imagenPreview {
+        max-width: 100%;
+    }
+}
+
+/* ============================================================================
+   ANIMACIONES
+   ============================================================================ */
+
+.formSection {
+    animation: slideInUp 0.5s ease;
+}
+
+.formSection:nth-child(1) { animation-delay: 0.1s; }
+.formSection:nth-child(2) { animation-delay: 0.2s; }
+.formSection:nth-child(3) { animation-delay: 0.3s; }
+.formSection:nth-child(4) { animation-delay: 0.4s; }
+
+.tipoPedidoCard {
+    animation: slideInUp 0.6s ease;
+}
+
+.tipoPedidoCard:nth-child(1) { animation-delay: 0.1s; }
+.tipoPedidoCard:nth-child(2) { animation-delay: 0.2s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.itemRow {
+    animation: fadeInRow 0.3s ease;
+}
+
+@keyframes fadeInRow {
+    from {
+        opacity: 0;
+        transform: translateX(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.busquedaResultados {
+    animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.clienteSeleccionado,
+.imagenPreview {
+    animation: fadeInScale 0.5s ease;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================================================
+   ESTADOS DE FOCUS PARA ACCESIBILIDAD
+   ============================================================================ */
+
+.backButton:focus-visible,
+.btnCancelar:focus-visible,
+.btnGuardar:focus-visible,
+.cantidadBtn:focus-visible,
+.eliminarBtn:focus-visible,
+.deleteImageBtn:focus-visible,
+.btnUpload:focus-visible,
+.btnUrl:focus-visible {
+    outline: 2px solid #D4AF37;
+    outline-offset: 2px;
+}
+
+.formGroup input:focus-visible,
+.formGroup select:focus-visible,
+.formGroup textarea:focus-visible {
+    outline: none;
+}
+
+.tipoPedidoCard:focus-visible {
+    outline: 3px solid #D4AF37;
+    outline-offset: 3px;
+}
+
+/* ============================================================================
+   MODO DE ALTO CONTRASTE
+   ============================================================================ */
+
+@media (prefers-contrast: high) {
+    .pedidosHeader {
+        background: #000000;
+        border: 2px solid #FFFFFF;
+    }
+    
+    .formSection,
+    .resumenContainer,
+    .tipoPedidoCard {
+        border: 2px solid #000000;
+    }
+    
+    .btnGuardar,
+    .cantidadBtn,
+    .btnUpload {
+        background: #000000;
+        border: 2px solid #FFFFFF;
+    }
+    
+    .dropZoneModerno {
+        border-color: #000000;
+        background: #FFFFFF;
+    }
+}
+
+/* ============================================================================
+   MODO DE MOVIMIENTO REDUCIDO
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .backButton,
+    .btnCancelar,
+    .btnGuardar,
+    .cantidadBtn,
+    .eliminarBtn,
+    .deleteImageBtn,
+    .btnUpload,
+    .btnUrl,
+    .formSection,
+    .itemRow,
+    .busquedaResultados,
+    .clienteSeleccionado,
+    .imagenPreview,
+    .tipoPedidoCard,
+    .spinner {
+        transition: none;
+        animation: none;
+    }
+    
+    .tipoPedidoCard::before {
+        display: none;
+    }
+    
+    .tipoPedidoCard:hover,
+    .dropZoneModerno:hover {
+        transform: none;
+    }
+}
+
+/* ============================================================================
+   SCROLLBAR PERSONALIZADA
+   ============================================================================ */
+
+.busquedaResultados::-webkit-scrollbar {
+    width: 6px;
+}
+
+.busquedaResultados::-webkit-scrollbar-track {
+    background: #F1F5F9;
+}
+
+.busquedaResultados::-webkit-scrollbar-thumb {
+    background: #D4AF37;
+    border-radius: 3px;
+}
+
+.busquedaResultados::-webkit-scrollbar-thumb:hover {
+    background: #B8860B;
+}
+
+/* ============================================================================
+   EFECTOS HOVER MEJORADOS
+   ============================================================================ */
+
+.cantidadBtn,
+.eliminarBtn,
+.deleteImageBtn {
+    position: relative;
+    overflow: hidden;
+}
+
+.cantidadBtn::before,
+.eliminarBtn::before,
+.deleteImageBtn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: all 0.3s ease;
+}
+
+.cantidadBtn:hover::before,
+.eliminarBtn:hover::before,
+.deleteImageBtn:hover::before {
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================================================================
+   UTILIDADES ADICIONALES
+   ============================================================================ */
+
+.textCenter {
+    text-align: center;
+}
+
+.fontBold {
+    font-weight: 700;
+}
+
+.colorGold {
+    color: #D4AF37;
+}
+
+.bgGold {
+    background-color: #D4AF37;
+}
+
+.borderGold {
+    border-color: #D4AF37;
+}
+
+.mt-2 {
+    margin-top: 8px;
+}
+
+.mb-2 {
+    margin-bottom: 8px;
+}
+
+.p-2 {
+    padding: 8px;
+}
+
+.rounded {
+    border-radius: 8px;
+}
+
+.shadow {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}

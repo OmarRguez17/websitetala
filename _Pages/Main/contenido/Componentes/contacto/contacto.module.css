@@ -1,0 +1,936 @@
+/* Contacto Section */
+.contactSection {
+    width: 100%;
+  padding: 80px 0;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(184, 134, 11, 0.12) 0%, transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(90, 51, 23, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(218, 165, 32, 0.06) 0%, transparent 60%),
+    linear-gradient(135deg, #f8f6f0 0%, #fefcf7 25%, #fff9f0 50%, #fefcf7 75%, #f8f6f0 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.contactSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23B8860B' fill-opacity='0.04'%3E%3Cpath d='M10 10h2v2h-2zm20 0h2v2h-2zm20 0h2v2h-2zM10 30h2v2h-2zm20 0h2v2h-2zm20 0h2v2h-2zM10 50h2v2h-2zm20 0h2v2h-2zm20 0h2v2h-2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+  z-index: 1;
+}
+
+.contactSection::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  background: 
+    conic-gradient(from 0deg at 50% 50%, 
+      transparent 0deg, 
+      rgba(184, 134, 11, 0.03) 60deg, 
+      transparent 120deg, 
+      rgba(218, 165, 32, 0.025) 180deg, 
+      transparent 240deg, 
+      rgba(90, 51, 23, 0.02) 300deg, 
+      transparent 360deg);
+  animation: rotateBackground 200s linear infinite;
+  z-index: 1;
+}
+
+@keyframes rotateBackground {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Section Header */
+.sectionHeader {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 2.4rem;
+  color: #5A3317;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  background: linear-gradient(135deg, #5A3317 0%, #B8860B 50%, #DAA520 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.sectionTitle ion-icon {
+  font-size: 2.6rem;
+  color: #B8860B;
+  background: none;
+  -webkit-text-fill-color: #B8860B;
+  filter: drop-shadow(0 2px 4px rgba(184, 134, 11, 0.2));
+}
+
+.sectionDescription {
+  font-size: 1.1rem;
+  color: #6B4423;
+  margin: 0;
+  line-height: 1.6;
+  font-weight: 400;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Contact Container */
+.contactContainer {
+  display: grid;
+  grid-template-columns: 420px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Contact Panel */
+.contactPanel {
+  background: 
+    linear-gradient(145deg, 
+      rgba(255, 255, 255, 0.95) 0%, 
+      rgba(251, 252, 253, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 35px;
+  box-shadow: 
+    0 15px 40px rgba(184, 134, 11, 0.08),
+    0 6px 20px rgba(90, 51, 23, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(184, 134, 11, 0.1);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.contactPanel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #B8860B, #DAA520, #FFD700, #DAA520, #B8860B);
+  background-size: 300% 100%;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -300% 0; }
+  100% { background-position: 300% 0; }
+}
+
+.contactPanel:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 25px 60px rgba(184, 134, 11, 0.12),
+    0 10px 30px rgba(90, 51, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.contactHeader {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.panelTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  color: #5A3317;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.3px;
+}
+
+.panelTitle ion-icon {
+  font-size: 1.6rem;
+  color: #B8860B;
+}
+
+/* Contact Grid */
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.contactCard {
+  background: 
+    linear-gradient(135deg, 
+      rgba(184, 134, 11, 0.02) 0%, 
+      rgba(218, 165, 32, 0.04) 100%);
+  border: 1.5px solid rgba(184, 134, 11, 0.1);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.contactCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(184, 134, 11, 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.contactCard:hover::before {
+  left: 100%;
+}
+
+.contactCard:hover {
+  background: 
+    linear-gradient(135deg, 
+      rgba(184, 134, 11, 0.06) 0%, 
+      rgba(218, 165, 32, 0.08) 100%);
+  border-color: rgba(184, 134, 11, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(184, 134, 11, 0.1);
+}
+
+.cardIcon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  box-shadow: 
+    0 8px 20px rgba(184, 134, 11, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.3s ease;
+}
+
+.contactCard:hover .cardIcon {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 
+    0 12px 30px rgba(184, 134, 11, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.cardIcon ion-icon {
+  font-size: 1.8rem;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.cardContent h4 {
+  font-size: 1.1rem;
+  color: #5A3317;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.2px;
+}
+
+.cardContent p {
+  font-size: 0.9rem;
+  color: #6B4423;
+  margin: 0 0 12px 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.cardAction {
+  display: inline-block;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #5A3317 0%, #6B4423 100%);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(90, 51, 23, 0.2);
+}
+
+.cardAction:hover {
+  background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(184, 134, 11, 0.3);
+}
+
+/* Social Footer */
+.socialFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 25px;
+  border-top: 2px solid rgba(184, 134, 11, 0.1);
+}
+
+.socialLabel {
+  font-size: 1rem;
+  color: #5A3317;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 12px;
+}
+
+.socialIcon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.socialIcon ion-icon {
+  font-size: 1.4rem;
+}
+
+.socialIcon.facebook {
+  background: rgba(59, 89, 152, 0.1);
+  color: #3b5998;
+  border-color: rgba(59, 89, 152, 0.2);
+}
+
+.socialIcon.facebook:hover {
+  background: #3b5998;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(59, 89, 152, 0.4);
+}
+
+.socialIcon.instagram {
+  background: rgba(225, 48, 108, 0.1);
+  color: #e1306c;
+  border-color: rgba(225, 48, 108, 0.2);
+}
+
+.socialIcon.instagram:hover {
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(225, 48, 108, 0.4);
+}
+
+.socialIcon.whatsapp {
+  background: rgba(37, 211, 102, 0.1);
+  color: #25d366;
+  border-color: rgba(37, 211, 102, 0.2);
+}
+
+.socialIcon.whatsapp:hover {
+  background: #25d366;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+}
+
+/* Map Wrapper */
+.mapWrapper {
+  background: 
+    linear-gradient(145deg, 
+      rgba(255, 255, 255, 0.95) 0%, 
+      rgba(251, 252, 253, 0.9) 100%);
+  backdrop-filter: blur(12px);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 
+    0 15px 40px rgba(184, 134, 11, 0.08),
+    0 6px 20px rgba(90, 51, 23, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border: 2px solid rgba(184, 134, 11, 0.1);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.mapWrapper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #B8860B, #DAA520, #FFD700, #DAA520, #B8860B);
+  background-size: 300% 100%;
+  animation: shimmer 4s ease-in-out infinite 1s;
+  z-index: 10;
+}
+
+.mapWrapper:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 20px 50px rgba(184, 134, 11, 0.12),
+    0 8px 25px rgba(90, 51, 23, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.mapHeader {
+  padding: 25px 30px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(184, 134, 11, 0.02), rgba(218, 165, 32, 0.03));
+}
+
+.mapTitle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 1.4rem;
+  color: #5A3317;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+  letter-spacing: -0.3px;
+}
+
+.mapTitle ion-icon {
+  font-size: 1.6rem;
+  color: #B8860B;
+}
+
+.mapAddress {
+  font-size: 1rem;
+  color: #6B4423;
+  margin: 0;
+  font-weight: 500;
+}
+
+.mapContainer {
+  height: 500px;
+  position: relative;
+  border-top: 1px solid rgba(184, 134, 11, 0.1);
+  border-bottom: 1px solid rgba(184, 134, 11, 0.1);
+}
+
+.mapFooter {
+  padding: 20px 30px;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(184, 134, 11, 0.02), rgba(218, 165, 32, 0.03));
+}
+
+.directionsButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #B8860B 0%, #DAA520 100%);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 1rem;
+  transition: all 0.4s ease;
+  box-shadow: 0 6px 20px rgba(184, 134, 11, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.directionsButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.6s ease;
+}
+
+.directionsButton:hover::before {
+  left: 100%;
+}
+
+.directionsButton:hover {
+  background: linear-gradient(135deg, #5A3317 0%, #6B4423 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(90, 51, 23, 0.4);
+}
+
+.directionsButton ion-icon {
+  font-size: 1.2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .contactContainer {
+    grid-template-columns: 380px 1fr;
+    gap: 35px;
+  }
+  
+  .contactPanel {
+    padding: 30px;
+  }
+  
+  .mapContainer {
+    height: 480px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .contactSection {
+    padding: 70px 0;
+  }
+  
+  .contactContainer {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  
+  .sectionTitle {
+    font-size: 2.2rem;
+  }
+  
+  .sectionTitle ion-icon {
+    font-size: 2.4rem;
+  }
+  
+  .mapContainer {
+    height: 450px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactSection {
+    padding: 60px 0;
+  }
+  
+  .container {
+    padding: 0 15px;
+  }
+  
+  .sectionHeader {
+    margin-bottom: 45px;
+  }
+  
+  .sectionTitle {
+    font-size: 2rem;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .sectionTitle ion-icon {
+    font-size: 2.2rem;
+  }
+  
+  .sectionDescription {
+    font-size: 1rem;
+  }
+  
+  .contactPanel {
+    padding: 25px 20px;
+  }
+  
+  .contactGrid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+  .contactCard {
+    padding: 20px 16px;
+  }
+  
+  .cardIcon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .cardIcon ion-icon {
+    font-size: 1.5rem;
+  }
+  
+  .cardContent h4 {
+    font-size: 1rem;
+  }
+  
+  .cardContent p {
+    font-size: 0.85rem;
+  }
+  
+  .cardAction {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+  
+  .socialFooter {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .socialIcons {
+    justify-content: center;
+  }
+  
+  .socialIcon {
+    width: 36px;
+    height: 36px;
+  }
+  
+  .socialIcon ion-icon {
+    font-size: 1.2rem;
+  }
+  
+  .mapWrapper {
+    border-radius: 20px;
+  }
+  
+  .mapHeader {
+    padding: 20px 25px 15px;
+  }
+  
+  .mapTitle {
+    font-size: 1.2rem;
+  }
+  
+  .mapTitle ion-icon {
+    font-size: 1.4rem;
+  }
+  
+  .mapAddress {
+    font-size: 0.9rem;
+  }
+  
+  .mapContainer {
+    height: 400px;
+  }
+  
+  .mapFooter {
+    padding: 15px 25px;
+  }
+  
+  .directionsButton {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .directionsButton ion-icon {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contactSection {
+    padding: 50px 0;
+  }
+  
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+  
+  .sectionTitle ion-icon {
+    font-size: 2rem;
+  }
+  
+  .contactPanel {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  
+  .panelTitle {
+    font-size: 1.2rem;
+  }
+  
+  .panelTitle ion-icon {
+    font-size: 1.4rem;
+  }
+  
+  .contactCard {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+  
+  .cardIcon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+  }
+  
+  .cardIcon ion-icon {
+    font-size: 1.3rem;
+  }
+  
+  .cardContent h4 {
+    font-size: 0.9rem;
+  }
+  
+  .cardContent p {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+  
+  .cardAction {
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    border-radius: 16px;
+  }
+  
+  .socialLabel {
+    font-size: 0.9rem;
+  }
+  
+  .socialIcon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .socialIcon ion-icon {
+    font-size: 1.1rem;
+  }
+  
+  .mapWrapper {
+    border-radius: 16px;
+  }
+  
+  .mapHeader {
+    padding: 16px 20px 12px;
+  }
+  
+  .mapTitle {
+    font-size: 1.1rem;
+  }
+  
+  .mapTitle ion-icon {
+    font-size: 1.3rem;
+  }
+  
+  .mapAddress {
+    font-size: 0.85rem;
+  }
+  
+  .mapContainer {
+    height: 350px;
+  }
+  
+  .mapFooter {
+    padding: 12px 20px;
+  }
+  
+  .directionsButton {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    border-radius: 20px;
+  }
+  
+  .directionsButton ion-icon {
+    font-size: 1rem;
+  }
+}
+
+/* Animaciones elegantes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes iconFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Aplicar animaciones */
+.contactPanel {
+  animation: slideInLeft 0.8s ease-out;
+}
+
+.mapWrapper {
+  animation: slideInRight 0.8s ease-out 0.2s both;
+}
+
+.contactCard {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.contactCard:nth-child(1) { animation-delay: 0.1s; }
+.contactCard:nth-child(2) { animation-delay: 0.2s; }
+.contactCard:nth-child(3) { animation-delay: 0.3s; }
+.contactCard:nth-child(4) { animation-delay: 0.4s; }
+
+.socialIcon {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.socialIcon:nth-child(1) { animation-delay: 0.5s; }
+.socialIcon:nth-child(2) { animation-delay: 0.6s; }
+.socialIcon:nth-child(3) { animation-delay: 0.7s; }
+
+.cardIcon {
+  animation: iconFloat 3s ease-in-out infinite;
+}
+
+.contactCard:nth-child(1) .cardIcon { animation-delay: 0s; }
+.contactCard:nth-child(2) .cardIcon { animation-delay: 0.5s; }
+.contactCard:nth-child(3) .cardIcon { animation-delay: 1s; }
+.contactCard:nth-child(4) .cardIcon { animation-delay: 1.5s; }
+
+/* Efectos hover avanzados */
+.contactCard:hover {
+  animation-play-state: paused;
+}
+
+.contactCard:hover .cardIcon {
+  animation: none;
+}
+
+/* Efectos glassmorphism */
+.contactPanel,
+.mapWrapper {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Mejoras de accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  .contactPanel,
+  .mapWrapper,
+  .contactCard,
+  .socialIcon,
+  .cardIcon {
+    animation: none !important;
+  }
+  
+  .contactPanel:hover,
+  .mapWrapper:hover,
+  .contactCard:hover,
+  .socialIcon:hover,
+  .cardAction:hover,
+  .directionsButton:hover {
+    transform: none !important;
+  }
+  
+  .contactPanel::before,
+  .mapWrapper::before,
+  .contactCard::before,
+  .directionsButton::before {
+    animation: none !important;
+  }
+  
+  .contactSection::after {
+    animation: none !important;
+  }
+}
+
+/* Focus states para accesibilidad */
+.contactCard:focus,
+.cardAction:focus,
+.socialIcon:focus,
+.directionsButton:focus {
+  outline: 3px solid rgba(184, 134, 11, 0.5);
+  outline-offset: 2px;
+}
+
+/* Estados activos */
+.contactCard:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+.cardAction:active,
+.socialIcon:active,
+.directionsButton:active {
+  transform: translateY(0) scale(0.95);
+}
+
+/* Mejora de contraste para texto */
+@media (prefers-contrast: high) {
+  .sectionTitle,
+  .panelTitle,
+  .mapTitle,
+  .cardContent h4 {
+    color: #2A1508;
+  }
+  
+  .sectionDescription,
+  .cardContent p,
+  .mapAddress,
+  .socialLabel {
+    color: #3A1D0F;
+  }
+}
+
+/* Optimizaciones de rendimiento */
+.contactPanel,
+.mapWrapper,
+.contactCard,
+.cardIcon,
+.socialIcon {
+  will-change: transform;
+}
+
+.contactPanel:hover,
+.mapWrapper:hover,
+.contactCard:hover {
+  will-change: auto;
+}
